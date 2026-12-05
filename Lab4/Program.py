@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import product
-from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 SCALE = 100
 
@@ -94,11 +93,67 @@ CRITERIA: Dict[str, Callable[[], Criterion]] = {
 
 
 class PortfolioDP:
-    def __init__(self, market: Market, criterion: Criterion):
+    def __init__(self, market: Market, criterion: Criterion,
+                 max_delta: Optional[int] = 2):
         self.market = market
         self.criterion = criterion
-        self.MAX_DELTA: Optional[int] = 3
+        self.MAX_DELTA = max_delta
         self._solve = lru_cache(maxsize=None)(self._bellman_impl)
+
+    def _bellman_impl(self, stage: int, h1: int, h2: int, h3: int,
+                      cash: int, prices: Tuple[int, int, int],
+                      scenario: Tuple[int, ...]):
+        if stage == self.market.n_stages:
+            return float(cash + h1 * prices[0] + h2 * prices[1] + h3 * prices[2]), None
+
+        K = self.MAX_DELTA
+        p1, p2, p3 = prices
+        probabilities = self.market.probabilities(stage)
+        n_sit = self.market.n_situations(stage)
+
+        if K is None:
+            lo1, hi1 = -h1, cash // p1 if p1 else 0
+            lo2, hi2 = -h2, cash // p2 if p2 else 0
+            lo3, hi3 = -h3, cash // p3 if p3 else 0
+        else:
+            lo1, hi1 = -min(h1, K), K
+            lo2, hi2 = -min(h2, K), K
+            lo3, hi3 = -min(h3, K), K
+
+        best_value = float("-inf")
+        best_action = None
+
+        for dx1 in range(lo1, hi1 + 1):
+            c1 = dx1 * p1
+            for dx2 in range(lo2, hi2 + 1):
+                c12 = c1 + dx2 * p2
+                for dx3 in range(lo3, hi3 + 1):
+                    cost = c12 + dx3 * p3
+                    if cost > cash:
+                        continue
+                    nh1, nh2, nh3 = h1 + dx1, h2 + dx2, h3 + dx3
+                    if nh1 < 0 or nh2 < 0 or nh3 < 0:
+                        continue
+                    ncash = cash - cost
+
+                    future_values = []
+                    for j in range(n_sit):
+                        factors = self.market.stage_situations[stage][j].factors
+                        np1 = int(round(p1 * factors[0]))
+                        np2 = int(round(p2 * factors[1]))
+                        np3 = int(round(p3 * factors[2]))
+                        fv, _ = self._solve(
+                            stage + 1, nh1, nh2, nh3, ncash,
+                            (np1, np2, np3), scenario + (j,)
+                        )
+                        future_values.append(fv)
+
+                    value = self.criterion.aggregate(future_values, probabilities)
+                    if value > best_value + 1e-9:
+                        best_value = value
+                        best_action = (dx1, dx2, dx3)
+
+        return best_value, best_action
 
     def prices_for_scenario(self, scenario: Tuple[int, ...]) -> Tuple[int, int, int]:
         prices = list(self.market.package_prices)
@@ -108,72 +163,24 @@ class PortfolioDP:
                 prices[i] = int(round(prices[i] * factors[i]))
         return tuple(prices)
 
-    def iter_actions(self, portfolio: Portfolio, prices: Tuple[int, int, int]) -> Iterable[Action]:
-        h1, h2, h3 = portfolio.holdings
-        p1, p2, p3 = prices
-        cash = portfolio.cash
-
-        if self.MAX_DELTA is None:
-            max1 = (cash + h1 * p1) // p1
-            max2 = (cash + h2 * p2) // p2
-            max3 = (cash + h3 * p3) // p3
-            ranges = [range(0, max1 + 1), range(0, max2 + 1), range(0, max3 + 1)]
-            for new in product(*ranges):
-                cost = (new[0] - h1) * p1 + (new[1] - h2) * p2 + (new[2] - h3) * p3
-                if cost <= cash:
-                    yield Action((new[0] - h1, new[1] - h2, new[2] - h3))
-        else:
-            K = self.MAX_DELTA
-            for dx1 in range(-h1, K + 1):
-                for dx2 in range(-h2, K + 1):
-                    for dx3 in range(-h3, K + 1):
-                        cost = dx1 * p1 + dx2 * p2 + dx3 * p3
-                        if cost <= cash:
-                            yield Action((dx1, dx2, dx3))
-
-    def apply_action(self, portfolio: Portfolio, action: Action,
-                     prices: Tuple[int, int, int]) -> Portfolio:
-        dx1, dx2, dx3 = action.delta
-        cost = dx1 * prices[0] + dx2 * prices[1] + dx3 * prices[2]
-        new_holdings = (
-            portfolio.holdings[0] + dx1,
-            portfolio.holdings[1] + dx2,
-            portfolio.holdings[2] + dx3,
-        )
-        return Portfolio(new_holdings, portfolio.cash - cost)
-
-    def _bellman_impl(self, stage: int, portfolio: Portfolio,
-                      scenario: Tuple[int, ...]) -> Tuple[float, Optional[Action]]:
-        if stage == self.market.n_stages:
-            prices = self.prices_for_scenario(scenario)
-            return float(portfolio.wealth(prices)), None
-
-        prices = self.prices_for_scenario(scenario)
-        probabilities = self.market.probabilities(stage)
-        n_sit = self.market.n_situations(stage)
-
-        best_value = float("-inf")
-        best_action: Optional[Action] = None
-
-        for action in self.iter_actions(portfolio, prices):
-            after = self.apply_action(portfolio, action, prices)
-            future_values: List[float] = []
-            for j in range(n_sit):
-                new_scenario = scenario + (j,)
-                future_value, _ = self._solve(stage + 1, after, new_scenario)
-                future_values.append(future_value)
-
-            value = self.criterion.aggregate(future_values, probabilities)
-            if value > best_value + 1e-9:
-                best_value = value
-                best_action = action
-
-        return best_value, best_action
-
     def solve(self) -> Tuple[float, Portfolio, Optional[Action]]:
         start = Portfolio(self.market.initial_holdings, self.market.initial_cash)
-        value, action = self._solve(0, start, ())
+        h1, h2, h3 = start.holdings
+        prices = self.market.package_prices
+        value, delta = self._solve(0, h1, h2, h3, start.cash, prices, ())
+        action = Action(delta) if delta is not None else None
         return value, start, action
+
+    def apply_delta(self, portfolio: Portfolio, delta: Tuple[int, int, int],
+                    prices: Tuple[int, int, int]) -> Portfolio:
+        dx1, dx2, dx3 = delta
+        cost = dx1 * prices[0] + dx2 * prices[1] + dx3 * prices[2]
+        return Portfolio(
+            (portfolio.holdings[0] + dx1,
+             portfolio.holdings[1] + dx2,
+             portfolio.holdings[2] + dx3),
+            portfolio.cash - cost,
+        )
 
     def recover_policy(self) -> Dict[int, Dict[Tuple[Portfolio, Tuple[int, ...]], Optional[Action]]]:
         policy: Dict[int, Dict[Tuple[Portfolio, Tuple[int, ...]], Optional[Action]]] = {
@@ -187,12 +194,14 @@ class PortfolioDP:
             key = (portfolio, scenario)
             if key in policy[stage]:
                 return
-            _, action = self._solve(stage, portfolio, scenario)
-            policy[stage][key] = action
-            if action is None:
-                return
             prices = self.prices_for_scenario(scenario)
-            after = self.apply_action(portfolio, action, prices)
+            h1, h2, h3 = portfolio.holdings
+            _, delta = self._solve(stage, h1, h2, h3, portfolio.cash, prices, scenario)
+            action = Action(delta) if delta is not None else None
+            policy[stage][key] = action
+            if delta is None:
+                return
+            after = self.apply_delta(portfolio, delta, prices)
             for j in range(self.market.n_situations(stage)):
                 walk(stage + 1, after, scenario + (j,))
 
@@ -218,6 +227,7 @@ class Reporter:
         print("=" * 64)
         print("ЗАДАЧА ПОШАГОВОГО УПРАВЛЕНИЯ ПОРТФЕЛЕМ")
         print(f"Критерий: {self.solver.criterion.name}")
+        print(f"MAX_DELTA = {self.solver.MAX_DELTA}")
         print("=" * 64)
 
     def print_initial(self, start: Portfolio):
@@ -268,7 +278,7 @@ class Reporter:
             if action is None:
                 return
 
-            after = self.solver.apply_action(portfolio, action, prices)
+            after = self.solver.apply_delta(portfolio, action.delta, prices)
             print(f"{prefix}  после управления: пакеты={after.holdings}, "
                   f"cash={from_money(after.cash):.2f}")
 
@@ -326,9 +336,17 @@ def main():
         print("Ошибка: некорректный выбор.")
         return
 
+    print("\nВведите MAX_DELTA (макс. изменение пакетов за шаг), например 1, 2, 3:")
+    raw = input("MAX_DELTA = ").strip()
+    try:
+        max_delta = None if raw.lower() in ("none", "all", "") else int(raw)
+    except ValueError:
+        print("Ошибка: MAX_DELTA должен быть целым числом или 'none'.")
+        return
+
     market = build_market()
     criterion = CRITERIA[choice]()
-    solver = PortfolioDP(market, criterion)
+    solver = PortfolioDP(market, criterion, max_delta=max_delta)
 
     value, start, action = solver.solve()
 
