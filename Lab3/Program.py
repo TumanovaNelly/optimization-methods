@@ -113,7 +113,7 @@ Find the extremes of the function {self.function} under constraints:
         max_func_val = max(p.func_value for p in candidates)
 
         jacobian = sp.Matrix([[sp.diff(lim.expression, var) for var in self.variables] for lim in self.limitations])
-
+        tol = sp.Float("1e-9")
         for cand in candidates:
             if sp.N(cand.func_value) == sp.N(min_func_val): cand.labels.append(label("[MINIMUM]"))
             if sp.N(cand.func_value) == sp.N(max_func_val): cand.labels.append(label("[MAXIMUM]"))
@@ -126,6 +126,19 @@ Find the extremes of the function {self.function} under constraints:
             if rank_val < max_rank:
                 cand.labels.append(
                     warning(f"[THE RANK OF THE JACOBI MATRIX ({rank_val}) IS LESS THAN EXPECTED ({max_rank})]"))
+
+            bad_residuals = []
+            for i, val in enumerate(cand.limitation_values):
+                v = sp.N(val)
+                if not v.is_number or v.is_real is False:
+                    bad_residuals.append((i, v))
+                    continue
+                if abs(v) > tol:
+                    bad_residuals.append((i, v))
+
+            if bad_residuals:
+                details = ", ".join(f"h_{i} = {v}" for i, v in bad_residuals)
+                cand.labels.append(warning(f"[RESIDUAL IS NOT ZERO: {details}]"))
 
         return candidates
 
