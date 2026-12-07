@@ -3,6 +3,7 @@ from itertools import product
 from typing import List, Tuple, Optional
 
 from anytree import Node, RenderTree
+from color_print import *
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,8 @@ class Market:
 
     stages: Tuple[Stage, ...]
     package_prices: Tuple[int, ...]
+    min_limits: Tuple[int, ...]
+    commissions: Tuple[float, ...]
 
     def __post_init__(self):
         n_holdings = self.n_holdings
@@ -28,6 +31,10 @@ class Market:
                     raise ValueError("Uneven number of holdings")
         if len(self.package_prices) != n_holdings:
             raise ValueError("The number of package prices is not comparable to the number of holdings")
+        if len(self.min_limits) != n_holdings:
+            raise ValueError("The number of minimum limits is not comparable to the number of holdings")
+        if len(self.commissions) != n_holdings:
+            raise ValueError("The number of commissions is not comparable to the number of holdings")
 
     @property
     def n_stages(self) -> int:
@@ -51,7 +58,7 @@ class State:
         return self.cash + sum(self.holdings_prices)
 
     def __str__(self) -> str:
-        return f"holdings ({', '.join(map(str, self.holdings_prices))}) + cash ({self.cash}) = wealth {self.wealth}"
+        return f"holdings ({', '.join(map(str, self.holdings_prices))}) + cash ({self.cash})"
 
 
 @dataclass
@@ -76,19 +83,20 @@ class StatesTree:
         self.market = market
         self.nodes = self.__build(initial_state)
         self.root = self.nodes[0][initial_state]
+        self.__start_wealth = initial_state.wealth
         self.__calculate_expected_wealth()
 
     def __build(self, initial_state: State) -> List[dict]:
         nodes = [dict() for _ in range(self.market.n_stages * 2 + 1)]
         nodes[0][initial_state] = SituationNode(state=initial_state)
-
+        print_label(f"0/{self.market.n_stages * 2 + 1} layer size 1")
         for i in range(self.market.n_stages):
             for state, node in nodes[i * 2].items():
                 for new_state in self.__get_manage_states(node):
                     if new_state not in nodes[i * 2 + 1]:
                         nodes[i * 2 + 1][new_state] = ManageNode(state=new_state)
                     node.manages.append(nodes[i * 2 + 1][new_state])
-            print(f"{i * 2 + 1} layer size {len(nodes[i * 2 + 1])}")
+            print_label(f"{i * 2 + 1}/{self.market.n_stages * 2 + 1} layer size {len(nodes[i * 2 + 1])}")
 
             stage_situations = self.market.stages[i].situations
             for state, node in nodes[i * 2 + 1].items():
@@ -99,8 +107,7 @@ class StatesTree:
                         nodes[i * 2 + 2][new_state] = SituationNode(state=new_state)
                     node.children.append(nodes[i * 2 + 2][new_state])
                     node.situations.append(situation)
-
-            print(f"{i * 2 + 2} layer size {len(nodes[i * 2 + 2])}")
+            print_label(f"{i * 2 + 2}/{self.market.n_stages * 2 + 1} layer size {len(nodes[i * 2 + 2])}")
 
         return nodes
 
@@ -125,11 +132,26 @@ class StatesTree:
 
     def __get_manage_states(self, situation_node: SituationNode) -> List[State]:
         offsets = self.market.package_prices
+        min_limits = self.market.min_limits
+        commissions = self.market.commissions
         holdings = situation_node.state.holdings_prices
+        cash = situation_node.state.cash
 
-        all_cash = situation_node.state.cash + sum(h // o * o for h, o in zip(holdings, offsets))
-        min_values = [h % o for h, o in zip(holdings, offsets)]
-        max_values = [all_cash // o * o for o in offsets]
+        min_values = [
+            min_limit + (holding - min_limit) % offset
+            for holding, offset, min_limit in zip(holdings, offsets, min_limits)
+        ]
+        sale_benefit = [
+            (holding - min_limit) // offset * int(offset * (1 - commission))
+            for holding, offset, commission, min_limit in zip(holdings, offsets, commissions, min_limits)
+        ]
+        all_benefit = sum(sale_benefit) + cash
+        purchase_money = [all_benefit - benefit for benefit in sale_benefit]
+
+        max_values = [
+            holding + money // int(offset * (1 + commission)) * offset
+            for holding, offset, commission, money in zip(holdings, offsets, commissions, purchase_money)
+        ]
 
         holding_price_options = [
             range(mn, mx + 1, offset)
@@ -138,13 +160,22 @@ class StatesTree:
 
         result = []
         for combination in product(*holding_price_options):
-            cash = situation_node.state.cash - sum(c - h for c, h in zip(combination, holdings))
-            if cash >= 0:
-                result.append(State(holdings_prices=tuple(combination), cash=cash))
+            differences = [
+                (new_holding - holding) // offset
+                for new_holding, holding, offset in zip(combination, holdings, offsets)
+            ]
+            new_cash = cash - sum(
+                difference * int(offset * (1 + commission)) if difference >= 0 else
+                difference * int(offset * (1 - commission))
+                for difference, offset, commission in zip(differences, offsets, commissions)
+            )
+            if new_cash >= 0:
+                result.append(State(holdings_prices=tuple(combination), cash=new_cash))
         return result
 
     def __build_decision_tree(self, situation_node: SituationNode, parent: Optional[Node] = None) -> Node:
-        state = Node(f"State {situation_node.state} [expected wealth {situation_node.expected_wealth}]", parent=parent)
+        color_func = error if situation_node.state.wealth < self.__start_wealth else success
+        state = Node(f"State {situation_node.state} = wealth {color_func(situation_node.state.wealth)}", parent=parent)
         if situation_node.best_manage is None:
             return state
 
@@ -180,18 +211,27 @@ if __name__ == "__main__":
     market = Market(
         stages=(
             Market.Stage(
-                (Market.Situation("Рост", 1.00, (2.0, 1.0, 1.0)),)
+                (Market.Situation("Благоприятная", 0.60, (1.20, 1.10)),
+                 Market.Situation("Нейтральная", 0.30, (1.05, 1.02)),
+                 Market.Situation("Негативная", 0.10, (0.80, 0.95)))
+            ),
+            Market.Stage(
+                (Market.Situation("Благоприятная", 0.30, (1.40, 1.15)),
+                 Market.Situation("Нейтральная", 0.20, (1.05, 1.00)),
+                 Market.Situation("Негативная", 0.50, (0.60, 0.90)))
             ),
         ),
-        package_prices=(25, 200, 100)
+        package_prices=(25, 200),
+        min_limits=(30, 150),
+        commissions=(0.04, 0.07),
     )
     init_state = State(
-        holdings_prices=(100, 800, 400),
+        holdings_prices=(100, 800),
         cash=600,
     )
 
-
     tree = StatesTree(init_state, market)
 
-    print()
+    print(" DECISION TREE ".center(100, '='))
     tree.print_decision_tree()
+    print('=' * 100)

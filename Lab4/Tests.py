@@ -6,22 +6,25 @@ class TestStatesTree(unittest.TestCase):
 
     def test_manual_calculation_base(self):
         """
-        1 этап, 1 ситуация (рост ЦБ1 в 2 раза, остальные без изменений).
-        Ожидается: инвестор вкладывает все 1900 кэша в ЦБ1.
-        Итоговый капитал: (100+800+400+600)*2 + 0 + 0 + 0 = 3800.
+        1 этап, 1 ситуация (рост ЦБ1 в 2 раза, ЦБ2 без изменений).
+        Комиссии: 0%, min_limits: 0. Пакеты: (25, 200).
+        Начало: x1=100, x2=800, c=600. Итог: 1900 * 2 = 3800.
+        Ожидается: продать всё и купить ЦБ1 на 1900. Пакет 25 делит 1900 нацело.
         """
         market = Market(
             stages=(Market.Stage(
-                (Market.Situation("Рост", 1.0, (2.0, 1.0, 1.0)),)
+                (Market.Situation("Рост", 1.0, (2.0, 1.0)),)
             ),),
-            package_prices=(25, 200, 100)
+            package_prices=(25, 200),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
-        init_state = State(holdings_prices=(100, 800, 400), cash=600)
+        init_state = State(holdings_prices=(100, 800), cash=600)
         tree = StatesTree(init_state, market)
 
-        self.assertEqual(tree.root.expected_wealth, 3800)
+        self.assertEqual(tree.root.expected_wealth, 3000)
         best = tree.root.best_manage.state
-        self.assertEqual(best.holdings_prices, (1900, 0, 0))
+        self.assertEqual(best.holdings_prices, (1500, 0))
         self.assertEqual(best.cash, 0)
 
     def test_full_brute_force_small(self):
@@ -35,7 +38,9 @@ class TestStatesTree(unittest.TestCase):
                 (Market.Situation("Рост1", 0.5, (2.0, 0.5)),
                  Market.Situation("Рост2", 0.5, (0.5, 2.0)))
             ),),
-            package_prices=(100, 100)
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
         init_state = State(holdings_prices=(100, 100), cash=100)
         tree = StatesTree(init_state, market)
@@ -45,14 +50,15 @@ class TestStatesTree(unittest.TestCase):
 
     def test_zero_portfolio(self):
         """
-        Нулевой портфель: все активы и кэш равны 0.
-        Ожидается: доход 0, управление пустое (состояние не меняется).
+        Нулевой портфель. Ожидается: доход 0, управление не меняет состояние.
         """
         market = Market(
             stages=(Market.Stage(
                 (Market.Situation("Рост", 1.0, (1.5, 1.5)),)
             ),),
-            package_prices=(100, 100)
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
         init_state = State(holdings_prices=(0, 0), cash=0)
         tree = StatesTree(init_state, market)
@@ -62,15 +68,15 @@ class TestStatesTree(unittest.TestCase):
 
     def test_zero_return(self):
         """
-        Нулевая доходность: все коэффициенты равны 1.0.
-        Ожидается: капитал не меняется (100+100+100 = 300),
-        так как комиссии за транзакции нет.
+        Нулевая доходность и нулевая комиссия. Капитал не меняется (300).
         """
         market = Market(
             stages=(Market.Stage(
                 (Market.Situation("Стагнация", 1.0, (1.0, 1.0)),)
             ),),
-            package_prices=(100, 100)
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
         init_state = State(holdings_prices=(100, 100), cash=100)
         tree = StatesTree(init_state, market)
@@ -80,27 +86,53 @@ class TestStatesTree(unittest.TestCase):
     def test_invalid_data(self):
         """
         Некорректные данные: число факторов не совпадает с числом активов.
-        Ожидается: ValueError при создании Market.
         """
         with self.assertRaises(ValueError):
             Market(
                 stages=(Market.Stage(
                     (Market.Situation("Ошибка", 1.0, (1.1, 1.1, 1.1)),)
                 ),),
-                package_prices=(100, 100)
+                package_prices=(100, 100),
+                min_limits=(0, 0),
+                commissions=(0.0, 0.0)
+            )
+
+    def test_invalid_limits_length(self):
+        """Некорректная длина min_limits."""
+        with self.assertRaises(ValueError):
+            Market(
+                stages=(Market.Stage(
+                    (Market.Situation("OK", 1.0, (1.0, 1.0)),)
+                ),),
+                package_prices=(100, 100),
+                min_limits=(0, 0, 0),  # 3 вместо 2
+                commissions=(0.0, 0.0)
+            )
+
+    def test_invalid_commissions_length(self):
+        """Некорректная длина commissions."""
+        with self.assertRaises(ValueError):
+            Market(
+                stages=(Market.Stage(
+                    (Market.Situation("OK", 1.0, (1.0, 1.0)),)
+                ),),
+                package_prices=(100, 100),
+                min_limits=(0, 0),
+                commissions=(0.0, 0.0, 0.0)  # 3 вместо 2
             )
 
     def test_sell_to_buy(self):
         """
-        Проверка перекладывания средств: продажа одного актива для покупки другого.
-        Начало: ЦБ1=100, ЦБ2=0, кэш=0. ЦБ1 не растет (1.0), ЦБ2 растет (2.0).
-        Ожидается: продать ЦБ1, купить ЦБ2, итог = 200.
+        Продажа одного актива для покупки другого за один шаг.
+        ЦБ1 не растет (1.0), ЦБ2 растет (2.0). Продаем ЦБ1, покупаем ЦБ2.
         """
         market = Market(
             stages=(Market.Stage(
                 (Market.Situation("Рост ЦБ2", 1.0, (1.0, 2.0)),)
             ),),
-            package_prices=(100, 100)
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
         init_state = State(holdings_prices=(100, 0), cash=0)
         tree = StatesTree(init_state, market)
@@ -112,15 +144,16 @@ class TestStatesTree(unittest.TestCase):
 
     def test_no_loan_constraint(self):
         """
-        Запрет на кредит: при нулевом кэше нельзя купить актив без продажи другого.
-        Начало: ЦБ1=100, кэш=0. ЦБ1 растет (1.5), ЦБ2 падает (1.0).
-        Ожидается: оставить ЦБ1, итог = 150 (нельзя взять кредит и купить ЦБ2).
+        Запрет кредита: без продажи нельзя купить актив.
+        ЦБ1 растет (1.5), ЦБ2 падает (1.0). Оставляем ЦБ1, итог = 150.
         """
         market = Market(
             stages=(Market.Stage(
                 (Market.Situation("Рост", 1.0, (1.5, 1.0)),)
             ),),
-            package_prices=(100, 100)
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.0, 0.0)
         )
         init_state = State(holdings_prices=(100, 0), cash=0)
         tree = StatesTree(init_state, market)
@@ -129,6 +162,141 @@ class TestStatesTree(unittest.TestCase):
         best = tree.root.best_manage.state
         self.assertEqual(best.holdings_prices, (100, 0))
         self.assertEqual(best.cash, 0)
+
+    # --- ТЕСТЫ НА КОМИССИИ ---
+
+    def test_buy_with_commission(self):
+        """
+        Покупка с комиссией.
+        Кэш: 110. Пакет ЦБ1: 100. Комиссия на ЦБ1: 10%.
+        Стоимость покупки: 100 + 10% = 110. Кэш уходит в 0. ЦБ1 = 100.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Ноль", 1.0, (1.2, 1.0)),)
+            ),),
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.10, 0.0)
+        )
+        init_state = State(holdings_prices=(0, 0), cash=110)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (100, 0))
+        self.assertEqual(best.cash, 0)
+        self.assertEqual(tree.root.expected_wealth, 120)
+
+    def test_cannot_buy_with_commission(self):
+        """
+        Недостаточно кэша на покупку с комиссией.
+        Кэш: 100. Пакет: 100. Комиссия 10%. Нужно 110. Купить нельзя.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Ноль", 1.0, (1.0, 1.0)),)
+            ),),
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.10, 0.0)
+        )
+        init_state = State(holdings_prices=(0, 0), cash=100)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (0, 0))
+        self.assertEqual(best.cash, 100)
+        self.assertEqual(tree.root.expected_wealth, 100)
+
+    def test_sell_with_commission(self):
+        """
+        Продажа с комиссией.
+        ЦБ1: 100 (номинал), кэш 0. Комиссия 10%. ЦБ1 падает (0.5).
+        Держать: 100 * 0.5 = 50. Продать: 100 * (1 - 0.1) = 90.
+        Ожидается: продать, кэш = 90.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Падение", 1.0, (0.5, 1.0)),)
+            ),),
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.10, 0.0)
+        )
+        init_state = State(holdings_prices=(100, 0), cash=0)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (0, 0))
+        self.assertEqual(best.cash, 90)
+        self.assertEqual(tree.root.expected_wealth, 90)
+
+    def test_no_reason_to_sell_with_commission(self):
+        """
+        Продажа с комиссией невыгодна.
+        ЦБ1 растет (1.5). Держать: 150. Продать: 90 (из-за комиссии).
+        Ожидается: оставить ЦБ1.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Рост", 1.0, (1.5, 1.0)),)
+            ),),
+            package_prices=(100, 100),
+            min_limits=(0, 0),
+            commissions=(0.10, 0.0)
+        )
+        init_state = State(holdings_prices=(100, 0), cash=0)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (100, 0))
+        self.assertEqual(best.cash, 0)
+        self.assertEqual(tree.root.expected_wealth, 150)
+
+    # --- ТЕСТЫ НА МИНИМАЛЬНЫЕ ЛИМИТЫ ---
+
+    def test_min_limit_blocks_sell(self):
+        """
+        Нельзя продать ниже минимального лимита.
+        ЦБ1: 50. Лимит: 50. Пакет: 50. Продать 1 пакет нельзя (останется 0 < 50).
+        ЦБ1 падает (0.5). Ожидается: оставить, итог = 25.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Падение", 1.0, (0.5, 1.0)),)
+            ),),
+            package_prices=(50, 100),
+            min_limits=(50, 0),
+            commissions=(0.0, 0.0)
+        )
+        init_state = State(holdings_prices=(50, 0), cash=0)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (50, 0))
+        self.assertEqual(best.cash, 0)
+
+    def test_min_limit_allows_buy(self):
+        """
+        Минимальный лимит не мешает покупке.
+        ЦБ1: 100, Лимит: 50. Кэш: 100. Пакет: 50. ЦБ1 растет (2.0).
+        Ожидается: купить 2 пакета (100 кэша), ЦБ1 = 200.
+        """
+        market = Market(
+            stages=(Market.Stage(
+                (Market.Situation("Рост", 1.0, (2.0, 1.0)),)
+            ),),
+            package_prices=(50, 100),
+            min_limits=(50, 0),
+            commissions=(0.0, 0.0)
+        )
+        init_state = State(holdings_prices=(100, 0), cash=100)
+        tree = StatesTree(init_state, market)
+
+        best = tree.root.best_manage.state
+        self.assertEqual(best.holdings_prices, (200, 0))
+        self.assertEqual(best.cash, 0)
+        self.assertEqual(tree.root.expected_wealth, 400)
 
 
 if __name__ == '__main__':
