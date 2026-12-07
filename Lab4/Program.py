@@ -173,28 +173,28 @@ class StatesTree:
                 result.append(State(holdings_prices=tuple(combination), cash=new_cash))
         return result
 
-    def __build_decision_tree(self, situation_node: SituationNode, parent: Optional[Node] = None) -> Node:
+    def __build_decision_tree(self, situation_node: SituationNode, parent: Optional[Node] = None, probability: float = 1.0) -> Node:
         color_func = error if situation_node.state.wealth < self.__start_wealth else success
-        state = Node(f"State {situation_node.state} = wealth {color_func(situation_node.state.wealth)}", parent=parent)
+        state = Node(f"State {situation_node.state} = wealth {color_func(situation_node.state.wealth)} prob. {probability * 100:.2f}%", parent=parent)
         if situation_node.best_manage is None:
             return state
 
         manage = Node(f"Manage {situation_node.best_manage.state} [expected wealth {situation_node.best_manage.expected_wealth}]", parent=state)
 
         for child, situation in zip(situation_node.best_manage.children, situation_node.best_manage.situations):
-            self.__build_decision_tree(child, manage)
+            self.__build_decision_tree(child, manage, probability * situation.probability)
 
         return state
 
-    def __build_options_tree(self, situation_node: SituationNode, parent: Optional[Node] = None) -> Node:
-        state = Node(f"State {situation_node.state} [expected wealth {situation_node.expected_wealth}]", parent=parent)
+    def __build_options_tree(self, situation_node: SituationNode, parent: Optional[Node] = None, probability: float = 1.0) -> Node:
+        state = Node(f"State {situation_node.state} = wealth {situation_node.state.wealth} prob. {probability * 100:.2f}%", parent=parent)
         if len(situation_node.manages) == 0:
             return state
 
         for manage_node in situation_node.manages:
             manage = Node(f"Manage {manage_node.state} [expected wealth {manage_node.expected_wealth}]", parent=state)
             for child, situation in zip(manage_node.children, manage_node.situations):
-                self.__build_options_tree(child, manage)
+                self.__build_options_tree(child, manage, probability * situation.probability)
 
         return state
 
