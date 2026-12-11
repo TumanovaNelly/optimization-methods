@@ -25,12 +25,11 @@ from __future__ import annotations
 
 import numpy as np
 from narwhals.exceptions import InvalidOperationError
-from numpy.ma.core import cumsum
 
 # ------------------------------------------------------------- параметры метода
 DEFAULTS = dict(
-    pop_size=25,
-    local_share=0.25,  # доля бюджета на локальное уточнение
+    pop_size=15,
+    local_share=0.9,  # доля бюджета на локальное уточнение
 )
 
 
@@ -155,7 +154,7 @@ def local_stage(B: Budget, rng, budget, **_):
     if points is None: raise InvalidOperationError("Глобальная стадия не пройдена.")
     alpha, gamma, beta, sigma = 1.0, 2.0, 0.5, 0.5
     step_frac = 0.1
-    tol = 1e-10
+    tol = 1e-11
     for num, (point, point_quality) in enumerate(points):
         point_stop = B.nfe + (stop - B.nfe) // (len(points) - num)
         if B.nfe + 2 > point_stop: break

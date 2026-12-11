@@ -107,8 +107,9 @@ if __name__ == "__main__":
     plot_convergence(tf, res)
     plot_surface(X1, X2, Z, tf)
     plot_box(tf, a.runs, a.nfe, [
-        ("гибрид", {}),
-        ("только ABC", {"local_share": 0.0}),
-        ("5% ABC + 95% NM", {"local_share": 0.95}),
+        ("10% ABC\n90% NM", { "local_share": 0.90 }),
+        ("2% ABC\n98% NM", { "local_share": 0.98 }),
+        ("только ABC", { "local_share": 0.00 }),
+        ("только NM", { "local_share": 0.9985 }), # оставляем SN итераций для ABC. Хватит только для генерации 15 рандомных точек
     ])
     print("Рисунки сохранены в img/")
