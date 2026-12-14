@@ -24,7 +24,6 @@
 from __future__ import annotations
 
 import numpy as np
-from narwhals.exceptions import InvalidOperationError
 
 # ------------------------------------------------------------- параметры метода
 DEFAULTS = dict(
@@ -151,7 +150,7 @@ def local_stage(B: Budget, rng, budget, **_):
     B.stage("локальное уточнение")
     stop = B.nfe + budget
     points = B.top_points
-    if points is None: raise InvalidOperationError("Глобальная стадия не пройдена.")
+    if points is None: raise RuntimeError("Глобальная стадия не пройдена.")
     alpha, gamma, beta, sigma = 1.0, 2.0, 0.5, 0.5
     step_frac = 0.1
     tol = 1e-11

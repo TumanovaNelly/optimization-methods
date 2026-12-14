@@ -10,8 +10,8 @@
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
-from typing import Callable
+from dataclasses import dataclass, field, replace
+from typing import Callable, Sequence
 
 import numpy as np
 from numpy import abs, cos, exp, pi, sin, sqrt
@@ -21,15 +21,15 @@ Array = np.ndarray
 
 @dataclass(frozen=True)
 class TestFunction:
-    name: str  # машинное имя (используется в --func)
-    title: str  # название для отчёта
-    f: Callable[[Array], float]  # сама функция f(x), x.shape == (2,)
-    bounds: tuple  # ((a1, b1), (a2, b2))
-    f_star: float  # значение глобального минимума
-    x_star: tuple  # все известные точки глобального минимума в D
-    eps: float = 1e-4  # порог успеха для нормированной ошибки
-    constraints: tuple = ()  # функции g(x) <= 0 (допустимость)
-    shiftable: bool = False  # можно ли строить сдвинутые/повёрнутые варианты
+    name: str                      # машинное имя (используется в --func)
+    title: str                     # название для отчёта
+    f: Callable[[Array], float]    # сама функция f(x), x.shape == (2,)
+    bounds: tuple                  # ((a1, b1), (a2, b2))
+    f_star: float                  # значение глобального минимума
+    x_star: tuple                  # все известные точки глобального минимума в D
+    eps: float = 1e-4              # порог успеха для нормированной ошибки
+    constraints: tuple = ()        # функции g(x) <= 0 (допустимость)
+    shiftable: bool = False        # можно ли строить сдвинутые/повёрнутые варианты
     note: str = ""
 
     def __call__(self, x) -> float:
@@ -60,7 +60,7 @@ class TestFunction:
 
 # ---------------------------------------------------------------- формулы
 def rastrigin(x):
-    return 20 + np.sum(x ** 2 - 10 * cos(2 * pi * x))
+    return 20 + np.sum(x**2 - 10 * cos(2 * pi * x))
 
 
 SCHWEFEL_C = 418.9828872724338
@@ -71,15 +71,15 @@ def schwefel(x):
 
 
 def holder_table(x):
-    return -abs(sin(x[0]) * cos(x[1]) * exp(abs(1 - sqrt(x[0] ** 2 + x[1] ** 2) / pi)))
+    return -abs(sin(x[0]) * cos(x[1]) * exp(abs(1 - sqrt(x[0]**2 + x[1]**2) / pi)))
 
 
 def rosenbrock(x):
-    return (1 - x[0]) ** 2 + 100 * (x[1] - x[0] ** 2) ** 2
+    return (1 - x[0])**2 + 100 * (x[1] - x[0]**2)**2
 
 
 def ackley(x):
-    return (-20 * exp(-0.2 * sqrt(0.5 * (x[0] ** 2 + x[1] ** 2)))
+    return (-20 * exp(-0.2 * sqrt(0.5 * (x[0]**2 + x[1]**2)))
             - exp(0.5 * (cos(2 * pi * x[0]) + cos(2 * pi * x[1]))) + np.e + 20)
 
 
@@ -89,80 +89,80 @@ def eggholder(x):
 
 
 def levy13(x):
-    return (sin(3 * pi * x[0]) ** 2
-            + (x[0] - 1) ** 2 * (1 + sin(3 * pi * x[1]) ** 2)
-            + (x[1] - 1) ** 2 * (1 + sin(2 * pi * x[1]) ** 2))
+    return (sin(3 * pi * x[0])**2
+            + (x[0] - 1)**2 * (1 + sin(3 * pi * x[1])**2)
+            + (x[1] - 1)**2 * (1 + sin(2 * pi * x[1])**2))
 
 
 def himmelblau(x):
-    return (x[0] ** 2 + x[1] - 11) ** 2 + (x[0] + x[1] ** 2 - 7) ** 2
+    return (x[0]**2 + x[1] - 11)**2 + (x[0] + x[1]**2 - 7)**2
 
 
 def cross_in_tray(x):
     return -0.0001 * (abs(sin(x[0]) * sin(x[1])
-                          * exp(abs(100 - sqrt(x[0] ** 2 + x[1] ** 2) / pi))) + 1) ** 0.1
+                          * exp(abs(100 - sqrt(x[0]**2 + x[1]**2) / pi))) + 1)**0.1
 
 
 def michalewicz(x, m=10):
     i = np.arange(1, x.size + 1)
-    return -np.sum(sin(x) * sin(i * x ** 2 / pi) ** (2 * m))
+    return -np.sum(sin(x) * sin(i * x**2 / pi)**(2 * m))
 
 
 def goldstein_price(x):
-    a = 1 + (x[0] + x[1] + 1) ** 2 * (19 - 14 * x[0] + 3 * x[0] ** 2 - 14 * x[1]
-                                      + 6 * x[0] * x[1] + 3 * x[1] ** 2)
-    b = 30 + (2 * x[0] - 3 * x[1]) ** 2 * (18 - 32 * x[0] + 12 * x[0] ** 2 + 48 * x[1]
-                                           - 36 * x[0] * x[1] + 27 * x[1] ** 2)
+    a = 1 + (x[0] + x[1] + 1)**2 * (19 - 14 * x[0] + 3 * x[0]**2 - 14 * x[1]
+                                     + 6 * x[0] * x[1] + 3 * x[1]**2)
+    b = 30 + (2 * x[0] - 3 * x[1])**2 * (18 - 32 * x[0] + 12 * x[0]**2 + 48 * x[1]
+                                         - 36 * x[0] * x[1] + 27 * x[1]**2)
     return a * b
 
 
 def styblinski_tang(x):
-    return 0.5 * np.sum(x ** 4 - 16 * x ** 2 + 5 * x)
+    return 0.5 * np.sum(x**4 - 16 * x**2 + 5 * x)
 
 
 def drop_wave(x):
-    r2 = x[0] ** 2 + x[1] ** 2
+    r2 = x[0]**2 + x[1]**2
     return -(1 + cos(12 * sqrt(r2))) / (0.5 * r2 + 2)
 
 
 def schaffer2(x):
-    return 0.5 + (sin(x[0] ** 2 - x[1] ** 2) ** 2 - 0.5) / (1 + 0.001 * (x[0] ** 2 + x[1] ** 2)) ** 2
+    return 0.5 + (sin(x[0]**2 - x[1]**2)**2 - 0.5) / (1 + 0.001 * (x[0]**2 + x[1]**2))**2
 
 
 def easom(x):
-    return -cos(x[0]) * cos(x[1]) * exp(-(x[0] - pi) ** 2 - (x[1] - pi) ** 2)
+    return -cos(x[0]) * cos(x[1]) * exp(-(x[0] - pi)**2 - (x[1] - pi)**2)
 
 
 def bukin6(x):
-    return 100 * sqrt(abs(x[1] - 0.01 * x[0] ** 2)) + 0.01 * abs(x[0] + 10)
+    return 100 * sqrt(abs(x[1] - 0.01 * x[0]**2)) + 0.01 * abs(x[0] + 10)
 
 
 def beale(x):
-    return ((1.5 - x[0] + x[0] * x[1]) ** 2 + (2.25 - x[0] + x[0] * x[1] ** 2) ** 2
-            + (2.625 - x[0] + x[0] * x[1] ** 3) ** 2)
+    return ((1.5 - x[0] + x[0] * x[1])**2 + (2.25 - x[0] + x[0] * x[1]**2)**2
+            + (2.625 - x[0] + x[0] * x[1]**3)**2)
 
 
 def six_hump_camel(x):
-    return ((4 - 2.1 * x[0] ** 2 + x[0] ** 4 / 3) * x[0] ** 2 + x[0] * x[1]
-            + (-4 + 4 * x[1] ** 2) * x[1] ** 2)
+    return ((4 - 2.1 * x[0]**2 + x[0]**4 / 3) * x[0]**2 + x[0] * x[1]
+            + (-4 + 4 * x[1]**2) * x[1]**2)
 
 
 def branin(x):
-    return ((x[1] - 5.1 / (4 * pi ** 2) * x[0] ** 2 + 5 / pi * x[0] - 6) ** 2
+    return ((x[1] - 5.1 / (4 * pi**2) * x[0]**2 + 5 / pi * x[0] - 6)**2
             + 10 * (1 - 1 / (8 * pi)) * cos(x[0]) + 10)
 
 
 def mishra_bird(x):
-    return (sin(x[1]) * exp((1 - cos(x[0])) ** 2) + cos(x[0]) * exp((1 - sin(x[1])) ** 2)
-            + (x[0] - x[1]) ** 2)
+    return (sin(x[1]) * exp((1 - cos(x[0]))**2) + cos(x[0]) * exp((1 - sin(x[1]))**2)
+            + (x[0] - x[1])**2)
 
 
-def g_disk(x):  # x1^2 + x2^2 <= 2
-    return x[0] ** 2 + x[1] ** 2 - 2
+def g_disk(x):            # x1^2 + x2^2 <= 2
+    return x[0]**2 + x[1]**2 - 2
 
 
-def g_mishra(x):  # (x1+5)^2 + (x2+5)^2 < 25
-    return (x[0] + 5) ** 2 + (x[1] + 5) ** 2 - 25
+def g_mishra(x):          # (x1+5)^2 + (x2+5)^2 < 25
+    return (x[0] + 5)**2 + (x[1] + 5)**2 - 25
 
 
 # ---------------------------------------------------------------- реестр
@@ -240,8 +240,7 @@ def make_variant(base: str | TestFunction, seed: int, shrink: float = 0.6) -> Te
         return f0(x0 + R @ (np.asarray(x, dtype=float) - c))
 
     pts = [tuple(float(v) for v in c + R.T @ (np.asarray(p) - x0)) for p in t.x_star]
-    pts = [p for p in pts if np.all(np.asarray(p) >= lo) and np.all(np.asarray(p) <= hi)] or [
-        tuple(float(v) for v in c)]
+    pts = [p for p in pts if np.all(np.asarray(p) >= lo) and np.all(np.asarray(p) <= hi)] or [tuple(float(v) for v in c)]
     return replace(t, name=f"{t.name}~{seed}", title=f"{t.title} (сдвиг/поворот, seed={seed})",
                    f=g, x_star=tuple(pts), shiftable=False, note="скрытый вариант")
 

@@ -92,7 +92,7 @@ class StatesTree:
         print_label(f"0/{self.market.n_stages * 2 + 1} layer size 1")
         for i in range(self.market.n_stages):
             for state, node in nodes[i * 2].items():
-                for new_state in self.__get_manage_states(node):
+                for new_state in self.__get_manage_states(state):
                     if new_state not in nodes[i * 2 + 1]:
                         nodes[i * 2 + 1][new_state] = ManageNode(state=new_state)
                     node.manages.append(nodes[i * 2 + 1][new_state])
@@ -102,6 +102,8 @@ class StatesTree:
             for state, node in nodes[i * 2 + 1].items():
                 for situation in stage_situations:
                     new_holdings = tuple(int(h * f) for h, f in zip(state.holdings_prices, situation.factors))
+                    if any(new_holdings[j] < self.market.min_limits[j] for j in range(len(new_holdings))):
+                        continue
                     new_state = State(holdings_prices=new_holdings, cash=state.cash)
                     if new_state not in nodes[i * 2 + 2]:
                         nodes[i * 2 + 2][new_state] = SituationNode(state=new_state)
@@ -130,12 +132,12 @@ class StatesTree:
                 node.expected_wealth = best_manage.expected_wealth if best_manage is not None else 0
 
 
-    def __get_manage_states(self, situation_node: SituationNode) -> List[State]:
+    def __get_manage_states(self, state: State) -> List[State]:
         offsets = self.market.package_prices
         min_limits = self.market.min_limits
         commissions = self.market.commissions
-        holdings = situation_node.state.holdings_prices
-        cash = situation_node.state.cash
+        holdings = state.holdings_prices
+        cash = state.cash
 
         min_values = [
             min_limit + (holding - min_limit) % offset
@@ -211,22 +213,27 @@ if __name__ == "__main__":
     market = Market(
         stages=(
             Market.Stage(
-                (Market.Situation("Благоприятная", 0.60, (1.20, 1.10)),
-                 Market.Situation("Нейтральная", 0.30, (1.05, 1.02)),
-                 Market.Situation("Негативная", 0.10, (0.80, 0.95)))
+                (Market.Situation("Благоприятная", 0.60, (1.20, 1.10, 1.07)),
+                 Market.Situation("Нейтральная", 0.30, (1.05, 1.02, 1.03)),
+                 Market.Situation("Негативная", 0.10, (0.80, 0.95, 1.00)))
             ),
             Market.Stage(
-                (Market.Situation("Благоприятная", 0.30, (1.40, 1.15)),
-                 Market.Situation("Нейтральная", 0.20, (1.05, 1.00)),
-                 Market.Situation("Негативная", 0.50, (0.60, 0.90)))
+                (Market.Situation("Благоприятная", 0.30, (1.40, 1.15, 1.01)),
+                 Market.Situation("Нейтральная", 0.20, (1.05, 1.00, 1.00)),
+                 Market.Situation("Негативная", 0.50, (0.60, 0.90, 1.00)))
+            ),
+            Market.Stage(
+                (Market.Situation("Благоприятная", 0.40, (1.15, 1.12, 1.05)),
+                 Market.Situation("Нейтральная", 0.40, (1.05, 1.01, 1.01)),
+                 Market.Situation("Негативная", 0.20, (0.70, 0.94, 1.00)))
             ),
         ),
-        package_prices=(25, 200),
-        min_limits=(30, 150),
-        commissions=(0.04, 0.07),
+        package_prices=(25, 200, 100),
+        min_limits=(30, 150, 100),
+        commissions=(0.04, 0.07, 0.05),
     )
     init_state = State(
-        holdings_prices=(100, 800),
+        holdings_prices=(100, 800, 400),
         cash=600,
     )
 
