@@ -154,7 +154,7 @@ def local_stage(B: Budget, rng, budget, **_):
     alpha, gamma, beta, sigma = 1.0, 2.0, 0.5, 0.5
     step_frac = 0.1
     tol = 1e-11
-    for num, (point, point_quality) in enumerate(points):
+    for num, (point, point_quality) in enumerate(reversed(points)):
         point_stop = B.nfe + (stop - B.nfe) // (len(points) - num)
         if B.nfe + 2 > point_stop: break
         step = step_frac * (B.hi - B.lo)
