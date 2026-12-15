@@ -1,9 +1,58 @@
-from dataclasses import dataclass, field
-from itertools import product
-from typing import List, Tuple, Optional
+from dataclasses import dataclass
+from functools import cache
+from typing import Dict, Tuple, Optional
 
 from anytree import Node, RenderTree
+from anytree.exporter import DotExporter
+
 from color_print import *
+
+
+@dataclass(frozen=True)
+class Money:
+    kopecks: int
+
+    @classmethod
+    def from_rubles(cls, rubles: float) -> 'Money':
+        return cls(kopecks=round(rubles * 100))
+
+    @classmethod
+    def zero(cls) -> 'Money':
+        return cls(kopecks=0)
+
+    @property
+    def rubles(self) -> float:
+        return self.kopecks / 100
+
+    def __add__(self, other: 'Money') -> 'Money':
+        return Money(kopecks=self.kopecks + other.kopecks)
+
+    def __sub__(self, other: 'Money') -> 'Money':
+        return Money(kopecks=self.kopecks - other.kopecks)
+
+    def __mul__(self, factor: float) -> 'Money':
+        return Money(kopecks=int(self.kopecks * factor))
+
+    def __rmul__(self, factor: float) -> 'Money':
+        return self.__mul__(factor)
+
+    def __neg__(self) -> 'Money':
+        return Money(kopecks=-self.kopecks)
+
+    def __lt__(self, other: 'Money') -> bool:
+        return self.kopecks < other.kopecks
+
+    def __le__(self, other: 'Money') -> bool:
+        return self.kopecks <= other.kopecks
+
+    def __gt__(self, other: 'Money') -> bool:
+        return self.kopecks > other.kopecks
+
+    def __ge__(self, other: 'Money') -> bool:
+        return self.kopecks >= other.kopecks
+
+    def __str__(self) -> str:
+        return f"{self.kopecks / 100:.2f}"
 
 
 @dataclass(frozen=True)
@@ -19,22 +68,35 @@ class Market:
         situations: Tuple['Market.Situation', ...]
 
     stages: Tuple[Stage, ...]
-    package_prices: Tuple[int, ...]
-    min_limits: Tuple[int, ...]
+    package_prices: Tuple[Money, ...]
+    min_limits: Tuple[Money, ...]
     commissions: Tuple[float, ...]
+
+    @classmethod
+    def from_rubles(cls,
+                    stages: Tuple['Market.Stage', ...],
+                    package_prices: Tuple[float, ...],
+                    min_limits: Tuple[float, ...],
+                    commissions: Tuple[float, ...]) -> 'Market':
+        return cls(
+            stages=stages,
+            package_prices=tuple(Money.from_rubles(price) for price in package_prices),
+            min_limits=tuple(Money.from_rubles(limit) for limit in min_limits),
+            commissions=commissions,
+        )
 
     def __post_init__(self):
         n_holdings = self.n_holdings
         for stage in self.stages:
             for situation in stage.situations:
                 if n_holdings != len(situation.factors):
-                    raise ValueError("Uneven number of holdings")
+                    raise ValueError("Uneven number of holdings.")
         if len(self.package_prices) != n_holdings:
-            raise ValueError("The number of package prices is not comparable to the number of holdings")
+            raise ValueError("The number of package prices is not comparable to the number of holdings.")
         if len(self.min_limits) != n_holdings:
-            raise ValueError("The number of minimum limits is not comparable to the number of holdings")
+            raise ValueError("The number of minimum limits is not comparable to the number of holdings.")
         if len(self.commissions) != n_holdings:
-            raise ValueError("The number of commissions is not comparable to the number of holdings")
+            raise ValueError("The number of commissions is not comparable to the number of holdings.")
 
     @property
     def n_stages(self) -> int:
@@ -50,167 +112,185 @@ class Market:
 
 @dataclass(frozen=True)
 class State:
-    holdings_prices: Tuple[int, ...]
-    cash: int
+    holdings_prices: Tuple[Money, ...]
+    cash: Money
+
+    @classmethod
+    def from_rubles(cls, holdings_prices: Tuple[float, ...], cash: float) -> 'State':
+        return cls(
+            holdings_prices=tuple(Money.from_rubles(price) for price in holdings_prices),
+            cash=Money.from_rubles(cash),
+        )
 
     @property
-    def wealth(self) -> int:
-        return self.cash + sum(self.holdings_prices)
+    def wealth(self) -> Money:
+        return self.cash + sum(self.holdings_prices, Money.zero())
+
+    def apply_situation(self, factors: Tuple[float, ...]) -> 'State':
+        return State(
+            holdings_prices=tuple(
+                holding * factor
+                for holding, factor in zip(self.holdings_prices, factors)
+            ),
+            cash=self.cash,
+        )
 
     def __str__(self) -> str:
-        return f"holdings ({', '.join(map(str, self.holdings_prices))}) + cash ({self.cash})"
+        holdings_rubles = ', '.join(str(price) for price in self.holdings_prices)
+        return f"holdings ({holdings_rubles}) + cash ({self.cash})"
 
 
-@dataclass
-class StateNode:
-    state: State
-    expected_wealth: Optional[int] = None
-
-@dataclass
-class ManageNode(StateNode):
-    children: List['SituationNode'] = field(default_factory=list)
-    situations: List[Market.Situation] = field(default_factory=list)
-
-@dataclass
-class SituationNode(StateNode):
-    best_manage: Optional[ManageNode] = None
-    manages: List[ManageNode] = field(default_factory=list)
-
-
-@dataclass
-class StatesTree:
-    def __init__(self, initial_state: State, market: Market):
+class Solver:
+    def __init__(self, market: Market, initial_state: State):
         self.market = market
-        self.nodes = self.__build(initial_state)
-        self.root = self.nodes[0][initial_state]
-        self.__start_wealth = initial_state.wealth
-        self.__calculate_expected_wealth()
+        self.initial_state = initial_state
+        accum_average_factors = [[0.0 for _ in range(self.market.n_holdings)] for _ in range(self.market.n_stages)]
+        for stage_idx in range(self.market.n_stages - 1, -1, -1):
+            for holding_idx in range(self.market.n_holdings):
+                accum_average_factors[stage_idx][holding_idx] += sum(situation.factors[holding_idx] * situation.probability for situation in self.market.stages[stage_idx].situations)
+                if stage_idx + 1 < self.market.n_stages:
+                    accum_average_factors[stage_idx][holding_idx] *= accum_average_factors[stage_idx + 1][holding_idx]
+        commissions_losses = [int(commission * price.kopecks) for commission, price in zip(self.market.commissions, self.market.package_prices)]
+        package_losses = [[int((accum_factor - 1.0) * price.kopecks) for accum_factor, price in zip(accum_average_factors[stage_idx], self.market.package_prices)] for stage_idx in range(self.market.n_stages)]
+        self.__packages_buy_is_profitable = [[p_loss - c_loss > 0 for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)] for stage_idx in range(self.market.n_stages)]
+        self.__packages_sell_is_profitable = [[p_loss + c_loss < 0 for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)] for stage_idx in range(self.market.n_stages)]
+        self.__policy: Dict[Tuple[int, State], Optional[State]] = {}
+        self.__value = cache(self.__value_uncached)
+        self.__value(0, initial_state)
+        self.__decision_tree_root = None
 
-    def __build(self, initial_state: State) -> List[dict]:
-        nodes = [dict() for _ in range(self.market.n_stages * 2 + 1)]
-        nodes[0][initial_state] = SituationNode(state=initial_state)
-        print_label(f"0/{self.market.n_stages * 2 + 1} layer size 1")
-        for i in range(self.market.n_stages):
-            for state, node in nodes[i * 2].items():
-                for new_state in self.__get_manage_states(state):
-                    if new_state not in nodes[i * 2 + 1]:
-                        nodes[i * 2 + 1][new_state] = ManageNode(state=new_state)
-                    node.manages.append(nodes[i * 2 + 1][new_state])
-            print_label(f"{i * 2 + 1}/{self.market.n_stages * 2 + 1} layer size {len(nodes[i * 2 + 1])}")
+    def __value_uncached(self, stage: int, state: State) -> Money:
+        if stage == self.market.n_stages:
+            return state.wealth
 
-            stage_situations = self.market.stages[i].situations
-            for state, node in nodes[i * 2 + 1].items():
-                for situation in stage_situations:
-                    new_holdings = tuple(int(h * f) for h, f in zip(state.holdings_prices, situation.factors))
-                    if any(new_holdings[j] < self.market.min_limits[j] for j in range(len(new_holdings))):
-                        continue
-                    new_state = State(holdings_prices=new_holdings, cash=state.cash)
-                    if new_state not in nodes[i * 2 + 2]:
-                        nodes[i * 2 + 2][new_state] = SituationNode(state=new_state)
-                    node.children.append(nodes[i * 2 + 2][new_state])
-                    node.situations.append(situation)
-            print_label(f"{i * 2 + 2}/{self.market.n_stages * 2 + 1} layer size {len(nodes[i * 2 + 2])}")
+        best_value: Optional[Money] = None
+        best_manage: Optional[State] = None
 
-        return nodes
+        for manage_state in self.__manage_states(stage, state):
+            total_value = Money.zero()
+            has_valid_situation = False
+            for situation in self.market.stages[stage].situations:
+                next_state = manage_state.apply_situation(situation.factors)
+                if any(next_state.holdings_prices[holding_idx] < self.market.min_limits[holding_idx] for holding_idx in range(self.market.n_holdings)):
+                    continue
+                has_valid_situation = True
+                total_value = total_value + self.__value(stage + 1, next_state) * situation.probability
 
-    def __calculate_expected_wealth(self):
-        for node in self.nodes[self.market.n_stages * 2].values():
-            node.expected_wealth = node.state.wealth
+            if has_valid_situation and (best_value is None or total_value > best_value):
+                best_value = total_value
+                best_manage = manage_state
 
-        for i in range(self.market.n_stages - 1, -1, -1):
-            for node in self.nodes[i * 2 + 1].values():
-                node.expected_wealth = 0
-                for child, situation in zip(node.children, node.situations):
-                    node.expected_wealth += int(child.expected_wealth * situation.probability)
+        self.__policy[(stage, state)] = best_manage
+        return best_value if best_value is not None else Money.zero()
 
-            for node in self.nodes[i * 2].values():
-                best_manage: Optional[ManageNode] = None
-                for manage in node.manages:
-                    if best_manage is None or manage.expected_wealth > best_manage.expected_wealth:
-                        best_manage = manage
-                node.best_manage = best_manage
-                node.expected_wealth = best_manage.expected_wealth if best_manage is not None else 0
-
-
-    def __get_manage_states(self, state: State) -> List[State]:
-        offsets = self.market.package_prices
+    def __manage_states(self, stage: int, state: State):
+        sell_is_profitable = self.__packages_sell_is_profitable[stage]
+        buy_is_profitable = self.__packages_buy_is_profitable[stage]
+        package_prices = self.market.package_prices
         min_limits = self.market.min_limits
         commissions = self.market.commissions
         holdings = state.holdings_prices
         cash = state.cash
 
         min_values = [
-            min_limit + (holding - min_limit) % offset
-            for holding, offset, min_limit in zip(holdings, offsets, min_limits)
+            (min_limit.kopecks + (holding.kopecks - min_limit.kopecks) % package_price.kopecks) if sell_is_prof else holding.kopecks
+            for holding, package_price, min_limit, sell_is_prof in zip(holdings, package_prices, min_limits, sell_is_profitable)
         ]
         sale_benefit = [
-            (holding - min_limit) // offset * int(offset * (1 - commission))
-            for holding, offset, commission, min_limit in zip(holdings, offsets, commissions, min_limits)
-        ]
-        all_benefit = sum(sale_benefit) + cash
-        purchase_money = [all_benefit - benefit for benefit in sale_benefit]
-
-        max_values = [
-            holding + money // int(offset * (1 + commission)) * offset
-            for holding, offset, commission, money in zip(holdings, offsets, commissions, purchase_money)
-        ]
-
-        holding_price_options = [
-            range(mn, mx + 1, offset)
-            for mn, mx, offset in zip(min_values, max_values, offsets)
-        ]
-
-        result = []
-        for combination in product(*holding_price_options):
-            differences = [
-                (new_holding - holding) // offset
-                for new_holding, holding, offset in zip(combination, holdings, offsets)
-            ]
-            new_cash = cash - sum(
-                difference * int(offset * (1 + commission)) if difference >= 0 else
-                difference * int(offset * (1 - commission))
-                for difference, offset, commission in zip(differences, offsets, commissions)
+            (holding.kopecks - min_limit.kopecks) // package_price.kopecks
+            * int(package_price.kopecks * (1 - commission))
+            for holding, package_price, commission, min_limit in zip(
+                holdings, package_prices, commissions, min_limits
             )
-            if new_cash >= 0:
-                result.append(State(holdings_prices=tuple(combination), cash=new_cash))
-        return result
+        ]
+        all_benefit = sum(sale_benefit) + cash.kopecks
+        purchase_money = [all_benefit - benefit for benefit in sale_benefit]
+        max_values = [
+            (holding.kopecks + money // int(package_price.kopecks * (1 + commission)) * package_price.kopecks) if buy_is_prof else holding.kopecks
+            for holding, package_price, commission, money, buy_is_prof in zip(
+                holdings, package_prices, commissions, purchase_money, buy_is_profitable
+            )
+        ]
 
-    def __build_decision_tree(self, situation_node: SituationNode, parent: Optional[Node] = None, probability: float = 1.0) -> Node:
-        color_func = error if situation_node.state.wealth < self.__start_wealth else success
-        state = Node(f"State {situation_node.state} = wealth {color_func(situation_node.state.wealth)} prob. {probability * 100:.2f}%", parent=parent)
-        if situation_node.best_manage is None:
-            return state
+        holding_options = []
+        for holding_idx in range(len(holdings)):
+            package_price = package_prices[holding_idx].kopecks
+            commission = commissions[holding_idx]
+            buy_cost = int(package_price * (1 + commission))
+            sell_gain = int(package_price * (1 - commission))
+            options = []
+            for new_holding in range(min_values[holding_idx], max_values[holding_idx] + 1, package_price):
+                package_difference = (new_holding - holdings[holding_idx].kopecks) // package_price
+                cash_delta = (
+                    -package_difference * buy_cost
+                    if package_difference >= 0
+                    else -package_difference * sell_gain
+                )
+                options.append((new_holding, cash_delta))
+            options.sort(key=lambda option: -option[1])
+            holding_options.append(options)
 
-        manage = Node(f"Manage {situation_node.best_manage.state} [expected wealth {situation_node.best_manage.expected_wealth}]", parent=state)
+        chosen_holdings = [0] * len(holdings)
 
-        for child, situation in zip(situation_node.best_manage.children, situation_node.best_manage.situations):
-            self.__build_decision_tree(child, manage, probability * situation.probability)
+        def dfs(holding_idx, current_cash_kopecks):
+            if holding_idx == len(holdings):
+                yield State(
+                    holdings_prices=tuple(Money(kopecks=value) for value in chosen_holdings),
+                    cash=Money(kopecks=current_cash_kopecks),
+                )
+                return
 
-        return state
+            for new_holding, cash_delta in holding_options[holding_idx]:
+                next_cash = current_cash_kopecks + cash_delta
+                if next_cash < 0:
+                    continue
+                chosen_holdings[holding_idx] = new_holding
+                yield from dfs(holding_idx + 1, next_cash)
 
-    def __build_options_tree(self, situation_node: SituationNode, parent: Optional[Node] = None, probability: float = 1.0) -> Node:
-        state = Node(f"State {situation_node.state} = wealth {situation_node.state.wealth} prob. {probability * 100:.2f}%", parent=parent)
-        if len(situation_node.manages) == 0:
-            return state
+        yield from dfs(0, cash.kopecks)
 
-        for manage_node in situation_node.manages:
-            manage = Node(f"Manage {manage_node.state} [expected wealth {manage_node.expected_wealth}]", parent=state)
-            for child, situation in zip(manage_node.children, manage_node.situations):
-                self.__build_options_tree(child, manage, probability * situation.probability)
 
-        return state
+
+    def __build_decision_tree(self, stage: int, state: State, parent_node: Optional['Node'],
+                              current_probability: float):
+        color_func = error if state.wealth < self.initial_state.wealth else success
+        node = Node(
+            f"State {state} = wealth {color_func(state.wealth)} "
+            f"prob. {current_probability * 100:.2f}%",
+            parent=parent_node,
+        )
+        if stage == self.market.n_stages:
+            return node
+
+        manage_state = self.__policy.get((stage, state))
+        if manage_state is None:
+            return node
+        manage_node = Node(
+            f"Manage {manage_state} [expected wealth {self.__value(stage, state)}]",
+            parent=node,
+        )
+        for situation in self.market.stages[stage].situations:
+            next_state = manage_state.apply_situation(situation.factors)
+            if any(next_state.holdings_prices[holding_idx] < self.market.min_limits[holding_idx] for holding_idx in range(self.market.n_holdings)):
+                continue
+            self.__build_decision_tree(stage + 1, next_state, manage_node, current_probability * situation.probability)
+        return node
+
+    def __get_decision_tree_root(self):
+        if self.__decision_tree_root is None:
+            self.__decision_tree_root = self.__build_decision_tree(0, self.initial_state, None, 1.0)
+        return self.__decision_tree_root
 
     def print_decision_tree(self):
-        for pre, _, node in RenderTree(self.__build_decision_tree(self.root)):
+        for pre, _, node in RenderTree(self.__get_decision_tree_root()):
             print(f"{pre}{node.name}")
 
-    def print_options_tree(self):
-        for pre, _, node in RenderTree(self.__build_options_tree(self.root)):
-            print(f"{pre}{node.name}")
+    def save_decision_tree(self, filename: str):
+        DotExporter(self.__get_decision_tree_root()).to_dotfile(filename)
 
 
 if __name__ == "__main__":
-    market = Market(
+    market = Market.from_rubles(
         stages=(
             Market.Stage(
                 (Market.Situation("Благоприятная", 0.60, (1.20, 1.10, 1.07)),
@@ -232,13 +312,15 @@ if __name__ == "__main__":
         min_limits=(30, 150, 100),
         commissions=(0.04, 0.07, 0.05),
     )
-    init_state = State(
+    init_state = State.from_rubles(
         holdings_prices=(100, 800, 400),
         cash=600,
     )
 
-    tree = StatesTree(init_state, market)
+    solver = Solver(market, init_state)
 
     print(" DECISION TREE ".center(100, '='))
-    tree.print_decision_tree()
+    solver.print_decision_tree()
     print('=' * 100)
+
+    # solver.save_decision_tree(filename="img/decision_tree.dot")

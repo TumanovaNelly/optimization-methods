@@ -1,0 +1,636 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18951pt" height="476pt" viewBox="0.00 0.00 18951.00 476.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 472)">
+<title>tree</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-472 18946.65,-472 18946.65,4 -4,4"/>
+<!-- State holdings (100.00, 800.00, 400.00) + cash (600.00) = wealth 1900.00 prob. 100.00% -->
+<g id="node1" class="node">
+<title>State holdings (100.00, 800.00, 400.00) + cash (600.00) = wealth 1900.00 prob. 100.00%</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-450" rx="356.39" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-445.8" font-family="Times,serif" font-size="14.00">State holdings (100.00, 800.00, 400.00) + cash (600.00) = wealth 1900.00 prob. 100.00%</text>
+</g>
+<!-- Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45] -->
+<g id="node2" class="node">
+<title>Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-378" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-373.8" font-family="Times,serif" font-size="14.00">Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]</text>
+</g>
+<!-- State holdings (100.00, 800.00, 400.00) + cash (600.00) = wealth 1900.00 prob. 100.00%&#45;&gt;Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45] -->
+<g id="edge1" class="edge">
+<title>State holdings (100.00, 800.00, 400.00) + cash (600.00) = wealth 1900.00 prob. 100.00%-&gt;Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]</title>
+<path fill="none" stroke="black" d="M9534.57,-431.7C9534.57,-424.41 9534.57,-415.73 9534.57,-407.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-407.62 9534.57,-397.62 9531.07,-407.62 9538.07,-407.62"/>
+</g>
+<!-- State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00% -->
+<g id="node3" class="node">
+<title>State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00%</title>
+<ellipse fill="none" stroke="black" cx="6715.57" cy="-306" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="6715.57" y="-301.8" font-family="Times,serif" font-size="14.00">State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00%</text>
+</g>
+<!-- Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]&#45;&gt;State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00% -->
+<g id="edge2" class="edge">
+<title>Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]-&gt;State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00%</title>
+<path fill="none" stroke="black" d="M9232.88,-369.51C8696.48,-356.19 7581.83,-328.51 7033.79,-314.9"/>
+<polygon fill="black" stroke="black" points="7034.15,-311.41 7024.07,-314.66 7033.98,-318.41 7034.15,-311.41"/>
+</g>
+<!-- State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00% -->
+<g id="node20" class="node">
+<title>State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00%</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-306" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-301.8" font-family="Times,serif" font-size="14.00">State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00%</text>
+</g>
+<!-- Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]&#45;&gt;State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00% -->
+<g id="edge3" class="edge">
+<title>Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]-&gt;State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00%</title>
+<path fill="none" stroke="black" d="M9534.57,-359.7C9534.57,-352.41 9534.57,-343.73 9534.57,-335.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-335.62 9534.57,-325.62 9531.07,-335.62 9538.07,-335.62"/>
+</g>
+<!-- State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00% -->
+<g id="node37" class="node">
+<title>State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00%</title>
+<ellipse fill="none" stroke="black" cx="12337.57" cy="-306" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="12337.57" y="-301.8" font-family="Times,serif" font-size="14.00">State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00%</text>
+</g>
+<!-- Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]&#45;&gt;State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00% -->
+<g id="edge4" class="edge">
+<title>Manage holdings (150.00, 800.00, 900.00) + cash (23.00) [expected wealth 2031.45]-&gt;State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00%</title>
+<path fill="none" stroke="black" d="M9835.87,-369.48C10369.24,-356.16 11474.61,-328.55 12019.63,-314.94"/>
+<polygon fill="black" stroke="black" points="12019.38,-318.45 12029.29,-314.7 12019.2,-311.45 12019.38,-318.45"/>
+</g>
+<!-- Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41] -->
+<g id="node4" class="node">
+<title>Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]</title>
+<ellipse fill="none" stroke="black" cx="3991.57" cy="-234" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3991.57" y="-229.8" font-family="Times,serif" font-size="14.00">Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]</text>
+</g>
+<!-- State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00%&#45;&gt;Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41] -->
+<g id="edge5" class="edge">
+<title>State holdings (180.00, 880.00, 963.00) + cash (23.00) = wealth 2046.00 prob. 60.00%-&gt;Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]</title>
+<path fill="none" stroke="black" d="M6410.69,-297.17C5888.53,-283.75 4828.61,-256.51 4302.39,-242.99"/>
+<polygon fill="black" stroke="black" points="4302.82,-239.5 4292.73,-242.74 4302.64,-246.5 4302.82,-239.5"/>
+</g>
+<!-- State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00% -->
+<g id="node5" class="node">
+<title>State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00%</title>
+<ellipse fill="none" stroke="black" cx="1509.57" cy="-162" rx="351.57" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1509.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00%</text>
+</g>
+<!-- Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]&#45;&gt;State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00% -->
+<g id="edge6" class="edge">
+<title>Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]-&gt;State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00%</title>
+<path fill="none" stroke="black" d="M3698.02,-224.72C3226.82,-211.43 2305.71,-185.45 1822.49,-171.83"/>
+<polygon fill="black" stroke="black" points="1822.77,-168.33 1812.67,-171.55 1822.57,-175.33 1822.77,-168.33"/>
+</g>
+<!-- State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00% -->
+<g id="node10" class="node">
+<title>State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00%</title>
+<ellipse fill="none" stroke="black" cx="3636.57" cy="-162" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3636.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00%</text>
+</g>
+<!-- Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]&#45;&gt;State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00% -->
+<g id="edge7" class="edge">
+<title>Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]-&gt;State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00%</title>
+<path fill="none" stroke="black" d="M3906.08,-216.14C3853.97,-205.87 3787.23,-192.71 3733.21,-182.06"/>
+<polygon fill="black" stroke="black" points="3734.2,-178.69 3723.72,-180.18 3732.85,-185.55 3734.2,-178.69"/>
+</g>
+<!-- State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00% -->
+<g id="node15" class="node">
+<title>State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00%</title>
+<ellipse fill="none" stroke="black" cx="5053.57" cy="-162" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="5053.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00%</text>
+</g>
+<!-- Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]&#45;&gt;State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00% -->
+<g id="edge8" class="edge">
+<title>Manage holdings (180.00, 880.00, 963.00) + cash (23.00) [expected wealth 2093.41]-&gt;State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00%</title>
+<path fill="none" stroke="black" d="M4198.54,-219.36C4381.29,-207.31 4646.96,-189.8 4833.53,-177.5"/>
+<polygon fill="black" stroke="black" points="4833.61,-181.01 4843.36,-176.86 4833.15,-174.02 4833.61,-181.01"/>
+</g>
+<!-- Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46] -->
+<g id="node6" class="node">
+<title>Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]</title>
+<ellipse fill="none" stroke="black" cx="1420.57" cy="-90" rx="343.94" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1420.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]</text>
+</g>
+<!-- State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00%&#45;&gt;Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46] -->
+<g id="edge9" class="edge">
+<title>State holdings (252.00, 1011.99, 972.63) + cash (23.00) = wealth 2259.62 prob. 18.00%-&gt;Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]</title>
+<path fill="none" stroke="black" d="M1487.57,-143.7C1476.66,-135.11 1463.29,-124.61 1451.38,-115.24"/>
+<polygon fill="black" stroke="black" points="1453.84,-112.71 1443.81,-109.28 1449.51,-118.22 1453.84,-112.71"/>
+</g>
+<!-- State holdings (289.79, 1133.42, 1021.26) + cash (23.00) = wealth 2467.47 prob. 7.20% -->
+<g id="node7" class="node">
+<title>State holdings (289.79, 1133.42, 1021.26) + cash (23.00) = wealth 2467.47 prob. 7.20%</title>
+<ellipse fill="none" stroke="black" cx="351.57" cy="-18" rx="351.57" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="351.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (289.79, 1133.42, 1021.26) + cash (23.00) = wealth 2467.47 prob. 7.20%</text>
+</g>
+<!-- Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]&#45;&gt;State holdings (289.79, 1133.42, 1021.26) + cash (23.00) = wealth 2467.47 prob. 7.20% -->
+<g id="edge10" class="edge">
+<title>Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]-&gt;State holdings (289.79, 1133.42, 1021.26) + cash (23.00) = wealth 2467.47 prob. 7.20%</title>
+<path fill="none" stroke="black" d="M1211.6,-75.32C1027.87,-63.29 761.25,-45.83 573.7,-33.55"/>
+<polygon fill="black" stroke="black" points="574.02,-30.06 563.81,-32.9 573.56,-37.04 574.02,-30.06"/>
+</g>
+<!-- State holdings (264.60, 1022.10, 982.35) + cash (23.00) = wealth 2292.05 prob. 7.20% -->
+<g id="node8" class="node">
+<title>State holdings (264.60, 1022.10, 982.35) + cash (23.00) = wealth 2292.05 prob. 7.20%</title>
+<ellipse fill="none" stroke="black" cx="1067.57" cy="-18" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1067.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (264.60, 1022.10, 982.35) + cash (23.00) = wealth 2292.05 prob. 7.20%</text>
+</g>
+<!-- Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]&#45;&gt;State holdings (264.60, 1022.10, 982.35) + cash (23.00) = wealth 2292.05 prob. 7.20% -->
+<g id="edge11" class="edge">
+<title>Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]-&gt;State holdings (264.60, 1022.10, 982.35) + cash (23.00) = wealth 2292.05 prob. 7.20%</title>
+<path fill="none" stroke="black" d="M1335.56,-72.14C1283.85,-61.89 1217.66,-48.76 1164,-38.12"/>
+<polygon fill="black" stroke="black" points="1164.72,-34.7 1154.23,-36.19 1163.36,-41.56 1164.72,-34.7"/>
+</g>
+<!-- State holdings (176.40, 951.27, 972.63) + cash (23.00) = wealth 2123.30 prob. 3.60% -->
+<g id="node9" class="node">
+<title>State holdings (176.40, 951.27, 972.63) + cash (23.00) = wealth 2123.30 prob. 3.60%</title>
+<ellipse fill="none" stroke="black" cx="1774.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1774.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (176.40, 951.27, 972.63) + cash (23.00) = wealth 2123.30 prob. 3.60%</text>
+</g>
+<!-- Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]&#45;&gt;State holdings (176.40, 951.27, 972.63) + cash (23.00) = wealth 2123.30 prob. 3.60% -->
+<g id="edge12" class="edge">
+<title>Manage holdings (252.00, 1011.99, 972.63) + cash (23.00) [expected wealth 2328.46]-&gt;State holdings (176.40, 951.27, 972.63) + cash (23.00) = wealth 2123.30 prob. 3.60%</title>
+<path fill="none" stroke="black" d="M1505.81,-72.14C1557.67,-61.89 1624.05,-48.76 1677.86,-38.12"/>
+<polygon fill="black" stroke="black" points="1678.53,-41.56 1687.66,-36.19 1677.17,-34.69 1678.53,-41.56"/>
+</g>
+<!-- Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09] -->
+<g id="node11" class="node">
+<title>Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]</title>
+<ellipse fill="none" stroke="black" cx="3456.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3456.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]</text>
+</g>
+<!-- State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00%&#45;&gt;Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09] -->
+<g id="edge13" class="edge">
+<title>State holdings (189.00, 880.00, 963.00) + cash (23.00) = wealth 2055.00 prob. 12.00%-&gt;Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]</title>
+<path fill="none" stroke="black" d="M3592.07,-143.7C3567.64,-134.2 3537.14,-122.33 3511.26,-112.27"/>
+<polygon fill="black" stroke="black" points="3512.86,-109.14 3502.27,-108.77 3510.32,-115.66 3512.86,-109.14"/>
+</g>
+<!-- State holdings (217.35, 985.60, 1011.15) + cash (23.00) = wealth 2237.10 prob. 4.80% -->
+<g id="node12" class="node">
+<title>State holdings (217.35, 985.60, 1011.15) + cash (23.00) = wealth 2237.10 prob. 4.80%</title>
+<ellipse fill="none" stroke="black" cx="2481.57" cy="-18" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2481.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (217.35, 985.60, 1011.15) + cash (23.00) = wealth 2237.10 prob. 4.80%</text>
+</g>
+<!-- Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]&#45;&gt;State holdings (217.35, 985.60, 1011.15) + cash (23.00) = wealth 2237.10 prob. 4.80% -->
+<g id="edge14" class="edge">
+<title>Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]-&gt;State holdings (217.35, 985.60, 1011.15) + cash (23.00) = wealth 2237.10 prob. 4.80%</title>
+<path fill="none" stroke="black" d="M3260.43,-74.92C3095.1,-63.05 2859.14,-46.11 2690.33,-33.99"/>
+<polygon fill="black" stroke="black" points="2690.79,-30.51 2680.57,-33.29 2690.29,-37.49 2690.79,-30.51"/>
+</g>
+<!-- State holdings (198.45, 888.80, 972.63) + cash (23.00) = wealth 2082.88 prob. 4.80% -->
+<g id="node13" class="node">
+<title>State holdings (198.45, 888.80, 972.63) + cash (23.00) = wealth 2082.88 prob. 4.80%</title>
+<ellipse fill="none" stroke="black" cx="3188.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3188.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (198.45, 888.80, 972.63) + cash (23.00) = wealth 2082.88 prob. 4.80%</text>
+</g>
+<!-- Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]&#45;&gt;State holdings (198.45, 888.80, 972.63) + cash (23.00) = wealth 2082.88 prob. 4.80% -->
+<g id="edge15" class="edge">
+<title>Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]-&gt;State holdings (198.45, 888.80, 972.63) + cash (23.00) = wealth 2082.88 prob. 4.80%</title>
+<path fill="none" stroke="black" d="M3391.01,-71.88C3352.9,-61.92 3304.71,-49.34 3264.9,-38.94"/>
+<polygon fill="black" stroke="black" points="3265.94,-35.59 3255.38,-36.45 3264.17,-42.36 3265.94,-35.59"/>
+</g>
+<!-- State holdings (132.30, 827.20, 963.00) + cash (23.00) = wealth 1945.50 prob. 2.40% -->
+<g id="node14" class="node">
+<title>State holdings (132.30, 827.20, 963.00) + cash (23.00) = wealth 1945.50 prob. 2.40%</title>
+<ellipse fill="none" stroke="black" cx="3890.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3890.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (132.30, 827.20, 963.00) + cash (23.00) = wealth 1945.50 prob. 2.40%</text>
+</g>
+<!-- Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]&#45;&gt;State holdings (132.30, 827.20, 963.00) + cash (23.00) = wealth 1945.50 prob. 2.40% -->
+<g id="edge16" class="edge">
+<title>Manage holdings (189.00, 880.00, 963.00) + cash (23.00) [expected wealth 2117.09]-&gt;State holdings (132.30, 827.20, 963.00) + cash (23.00) = wealth 1945.50 prob. 2.40%</title>
+<path fill="none" stroke="black" d="M3559.42,-72.41C3624.72,-61.88 3709.29,-48.24 3776.62,-37.38"/>
+<polygon fill="black" stroke="black" points="3776.89,-40.88 3786.21,-35.83 3775.78,-33.97 3776.89,-40.88"/>
+</g>
+<!-- Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94] -->
+<g id="node16" class="node">
+<title>Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]</title>
+<ellipse fill="none" stroke="black" cx="5229.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="5229.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]</text>
+</g>
+<!-- State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00%&#45;&gt;Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94] -->
+<g id="edge17" class="edge">
+<title>State holdings (108.00, 792.00, 963.00) + cash (23.00) = wealth 1886.00 prob. 30.00%-&gt;Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]</title>
+<path fill="none" stroke="black" d="M5097.07,-143.7C5120.85,-134.24 5150.52,-122.44 5175.75,-112.41"/>
+<polygon fill="black" stroke="black" points="5176.85,-115.73 5184.85,-108.78 5174.26,-109.23 5176.85,-115.73"/>
+</g>
+<!-- State holdings (124.19, 887.04, 1011.15) + cash (23.00) = wealth 2045.38 prob. 12.00% -->
+<g id="node17" class="node">
+<title>State holdings (124.19, 887.04, 1011.15) + cash (23.00) = wealth 2045.38 prob. 12.00%</title>
+<ellipse fill="none" stroke="black" cx="4601.57" cy="-18" rx="351.57" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="4601.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (124.19, 887.04, 1011.15) + cash (23.00) = wealth 2045.38 prob. 12.00%</text>
+</g>
+<!-- Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]&#45;&gt;State holdings (124.19, 887.04, 1011.15) + cash (23.00) = wealth 2045.38 prob. 12.00% -->
+<g id="edge18" class="edge">
+<title>Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]-&gt;State holdings (124.19, 887.04, 1011.15) + cash (23.00) = wealth 2045.38 prob. 12.00%</title>
+<path fill="none" stroke="black" d="M5087.85,-73.2C4988.91,-62.17 4856.91,-47.46 4755.41,-36.15"/>
+<polygon fill="black" stroke="black" points="4755.96,-32.69 4745.63,-35.06 4755.18,-39.64 4755.96,-32.69"/>
+</g>
+<!-- State holdings (113.40, 799.92, 972.63) + cash (23.00) = wealth 1908.95 prob. 12.00% -->
+<g id="node18" class="node">
+<title>State holdings (113.40, 799.92, 972.63) + cash (23.00) = wealth 1908.95 prob. 12.00%</title>
+<ellipse fill="none" stroke="black" cx="5317.57" cy="-18" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="5317.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (113.40, 799.92, 972.63) + cash (23.00) = wealth 1908.95 prob. 12.00%</text>
+</g>
+<!-- Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]&#45;&gt;State holdings (113.40, 799.92, 972.63) + cash (23.00) = wealth 1908.95 prob. 12.00% -->
+<g id="edge19" class="edge">
+<title>Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]-&gt;State holdings (113.40, 799.92, 972.63) + cash (23.00) = wealth 1908.95 prob. 12.00%</title>
+<path fill="none" stroke="black" d="M5251.32,-71.7C5262,-63.2 5275.06,-52.81 5286.75,-43.51"/>
+<polygon fill="black" stroke="black" points="5288.93,-46.25 5294.57,-37.29 5284.57,-40.78 5288.93,-46.25"/>
+</g>
+<!-- State holdings (75.59, 744.48, 963.00) + cash (23.00) = wealth 1806.07 prob. 6.00% -->
+<g id="node19" class="node">
+<title>State holdings (75.59, 744.48, 963.00) + cash (23.00) = wealth 1806.07 prob. 6.00%</title>
+<ellipse fill="none" stroke="black" cx="6019.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="6019.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (75.59, 744.48, 963.00) + cash (23.00) = wealth 1806.07 prob. 6.00%</text>
+</g>
+<!-- Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]&#45;&gt;State holdings (75.59, 744.48, 963.00) + cash (23.00) = wealth 1806.07 prob. 6.00% -->
+<g id="edge20" class="edge">
+<title>Manage holdings (108.00, 792.00, 963.00) + cash (23.00) [expected wealth 1942.94]-&gt;State holdings (75.59, 744.48, 963.00) + cash (23.00) = wealth 1806.07 prob. 6.00%</title>
+<path fill="none" stroke="black" d="M5399.04,-73.98C5528.56,-62.51 5706.73,-46.72 5838.93,-35.01"/>
+<polygon fill="black" stroke="black" points="5839.21,-38.49 5848.86,-34.13 5838.59,-31.52 5839.21,-38.49"/>
+</g>
+<!-- Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86] -->
+<g id="node21" class="node">
+<title>Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-234" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-229.8" font-family="Times,serif" font-size="14.00">Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]</text>
+</g>
+<!-- State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00%&#45;&gt;Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86] -->
+<g id="edge21" class="edge">
+<title>State holdings (157.50, 816.00, 927.00) + cash (23.00) = wealth 1923.50 prob. 30.00%-&gt;Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]</title>
+<path fill="none" stroke="black" d="M9534.57,-287.7C9534.57,-280.41 9534.57,-271.73 9534.57,-263.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-263.62 9534.57,-253.62 9531.07,-263.62 9538.07,-263.62"/>
+</g>
+<!-- State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00% -->
+<g id="node22" class="node">
+<title>State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00%</title>
+<ellipse fill="none" stroke="black" cx="8130.57" cy="-162" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="8130.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00%</text>
+</g>
+<!-- Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]&#45;&gt;State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00% -->
+<g id="edge22" class="edge">
+<title>Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]-&gt;State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00%</title>
+<path fill="none" stroke="black" d="M9293.61,-220.99C9039.99,-208.34 8642.44,-188.52 8384.16,-175.64"/>
+<polygon fill="black" stroke="black" points="8384.41,-172.15 8374.24,-175.15 8384.06,-179.14 8384.41,-172.15"/>
+</g>
+<!-- State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00% -->
+<g id="node27" class="node">
+<title>State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00%</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-162" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00%</text>
+</g>
+<!-- Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]&#45;&gt;State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00% -->
+<g id="edge23" class="edge">
+<title>Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]-&gt;State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00%</title>
+<path fill="none" stroke="black" d="M9534.57,-215.7C9534.57,-208.41 9534.57,-199.73 9534.57,-191.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-191.62 9534.57,-181.62 9531.07,-191.62 9538.07,-191.62"/>
+</g>
+<!-- State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00% -->
+<g id="node32" class="node">
+<title>State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00%</title>
+<ellipse fill="none" stroke="black" cx="10935.57" cy="-162" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="10935.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00%</text>
+</g>
+<!-- Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]&#45;&gt;State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00% -->
+<g id="edge24" class="edge">
+<title>Manage holdings (157.50, 816.00, 927.00) + cash (23.00) [expected wealth 1968.86]-&gt;State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00%</title>
+<path fill="none" stroke="black" d="M9775.41,-220.97C10028.45,-208.32 10424.78,-188.52 10682.37,-175.65"/>
+<polygon fill="black" stroke="black" points="10682.44,-179.15 10692.26,-175.16 10682.09,-172.16 10682.44,-179.15"/>
+</g>
+<!-- Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57] -->
+<g id="node23" class="node">
+<title>Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]</title>
+<ellipse fill="none" stroke="black" cx="7779.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="7779.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]</text>
+</g>
+<!-- State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00%&#45;&gt;Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57] -->
+<g id="edge25" class="edge">
+<title>State holdings (220.50, 938.40, 936.27) + cash (23.00) = wealth 2118.17 prob. 9.00%-&gt;Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]</title>
+<path fill="none" stroke="black" d="M8046.05,-144.14C7994.63,-133.89 7928.81,-120.76 7875.45,-110.12"/>
+<polygon fill="black" stroke="black" points="7876.24,-106.71 7865.75,-108.19 7874.87,-113.58 7876.24,-106.71"/>
+</g>
+<!-- State holdings (253.57, 1051.00, 983.08) + cash (23.00) = wealth 2310.65 prob. 3.60% -->
+<g id="node24" class="node">
+<title>State holdings (253.57, 1051.00, 983.08) + cash (23.00) = wealth 2310.65 prob. 3.60%</title>
+<ellipse fill="none" stroke="black" cx="6721.57" cy="-18" rx="346.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="6721.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (253.57, 1051.00, 983.08) + cash (23.00) = wealth 2310.65 prob. 3.60%</text>
+</g>
+<!-- Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]&#45;&gt;State holdings (253.57, 1051.00, 983.08) + cash (23.00) = wealth 2310.65 prob. 3.60% -->
+<g id="edge26" class="edge">
+<title>Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]-&gt;State holdings (253.57, 1051.00, 983.08) + cash (23.00) = wealth 2310.65 prob. 3.60%</title>
+<path fill="none" stroke="black" d="M7573.06,-75.34C7391.11,-63.3 7126.84,-45.81 6941.09,-33.52"/>
+<polygon fill="black" stroke="black" points="6941.53,-30.05 6931.32,-32.88 6941.06,-37.03 6941.53,-30.05"/>
+</g>
+<!-- State holdings (231.52, 947.78, 945.63) + cash (23.00) = wealth 2147.93 prob. 3.60% -->
+<g id="node25" class="node">
+<title>State holdings (231.52, 947.78, 945.63) + cash (23.00) = wealth 2147.93 prob. 3.60%</title>
+<ellipse fill="none" stroke="black" cx="7428.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="7428.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (231.52, 947.78, 945.63) + cash (23.00) = wealth 2147.93 prob. 3.60%</text>
+</g>
+<!-- Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]&#45;&gt;State holdings (231.52, 947.78, 945.63) + cash (23.00) = wealth 2147.93 prob. 3.60% -->
+<g id="edge27" class="edge">
+<title>Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]-&gt;State holdings (231.52, 947.78, 945.63) + cash (23.00) = wealth 2147.93 prob. 3.60%</title>
+<path fill="none" stroke="black" d="M7695.05,-72.14C7643.63,-61.89 7577.81,-48.76 7524.45,-38.12"/>
+<polygon fill="black" stroke="black" points="7525.24,-34.71 7514.75,-36.19 7523.87,-41.58 7525.24,-34.71"/>
+</g>
+<!-- State holdings (154.34, 882.09, 936.27) + cash (23.00) = wealth 1995.70 prob. 1.80% -->
+<g id="node26" class="node">
+<title>State holdings (154.34, 882.09, 936.27) + cash (23.00) = wealth 1995.70 prob. 1.80%</title>
+<ellipse fill="none" stroke="black" cx="8130.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="8130.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (154.34, 882.09, 936.27) + cash (23.00) = wealth 1995.70 prob. 1.80%</text>
+</g>
+<!-- Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]&#45;&gt;State holdings (154.34, 882.09, 936.27) + cash (23.00) = wealth 1995.70 prob. 1.80% -->
+<g id="edge28" class="edge">
+<title>Manage holdings (220.50, 938.40, 936.27) + cash (23.00) [expected wealth 2182.57]-&gt;State holdings (154.34, 882.09, 936.27) + cash (23.00) = wealth 1995.70 prob. 1.80%</title>
+<path fill="none" stroke="black" d="M7864.09,-72.14C7915.5,-61.89 7981.32,-48.76 8034.68,-38.12"/>
+<polygon fill="black" stroke="black" points="8035.26,-41.58 8044.38,-36.19 8033.89,-34.71 8035.26,-41.58"/>
+</g>
+<!-- Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54] -->
+<g id="node28" class="node">
+<title>Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]</text>
+</g>
+<!-- State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00%&#45;&gt;Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54] -->
+<g id="edge29" class="edge">
+<title>State holdings (165.37, 816.00, 927.00) + cash (23.00) = wealth 1931.37 prob. 6.00%-&gt;Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]</title>
+<path fill="none" stroke="black" d="M9534.57,-143.7C9534.57,-136.41 9534.57,-127.73 9534.57,-119.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-119.62 9534.57,-109.62 9531.07,-119.62 9538.07,-119.62"/>
+</g>
+<!-- State holdings (190.17, 913.92, 973.35) + cash (23.00) = wealth 2100.44 prob. 2.40% -->
+<g id="node29" class="node">
+<title>State holdings (190.17, 913.92, 973.35) + cash (23.00) = wealth 2100.44 prob. 2.40%</title>
+<ellipse fill="none" stroke="black" cx="8832.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="8832.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (190.17, 913.92, 973.35) + cash (23.00) = wealth 2100.44 prob. 2.40%</text>
+</g>
+<!-- Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]&#45;&gt;State holdings (190.17, 913.92, 973.35) + cash (23.00) = wealth 2100.44 prob. 2.40% -->
+<g id="edge30" class="edge">
+<title>Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]-&gt;State holdings (190.17, 913.92, 973.35) + cash (23.00) = wealth 2100.44 prob. 2.40%</title>
+<path fill="none" stroke="black" d="M9379.64,-73.55C9266.91,-62.31 9114.44,-47.11 8999.1,-35.61"/>
+<polygon fill="black" stroke="black" points="8999.51,-32.13 8989.21,-34.62 8998.81,-39.09 8999.51,-32.13"/>
+</g>
+<!-- State holdings (173.63, 824.16, 936.27) + cash (23.00) = wealth 1957.06 prob. 2.40% -->
+<g id="node30" class="node">
+<title>State holdings (173.63, 824.16, 936.27) + cash (23.00) = wealth 1957.06 prob. 2.40%</title>
+<ellipse fill="none" stroke="black" cx="9534.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="9534.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (173.63, 824.16, 936.27) + cash (23.00) = wealth 1957.06 prob. 2.40%</text>
+</g>
+<!-- Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]&#45;&gt;State holdings (173.63, 824.16, 936.27) + cash (23.00) = wealth 1957.06 prob. 2.40% -->
+<g id="edge31" class="edge">
+<title>Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]-&gt;State holdings (173.63, 824.16, 936.27) + cash (23.00) = wealth 1957.06 prob. 2.40%</title>
+<path fill="none" stroke="black" d="M9534.57,-71.7C9534.57,-64.41 9534.57,-55.73 9534.57,-47.54"/>
+<polygon fill="black" stroke="black" points="9538.07,-47.62 9534.57,-37.62 9531.07,-47.62 9538.07,-47.62"/>
+</g>
+<!-- State holdings (115.75, 767.04, 927.00) + cash (23.00) = wealth 1832.79 prob. 1.20% -->
+<g id="node31" class="node">
+<title>State holdings (115.75, 767.04, 927.00) + cash (23.00) = wealth 1832.79 prob. 1.20%</title>
+<ellipse fill="none" stroke="black" cx="10236.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="10236.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (115.75, 767.04, 927.00) + cash (23.00) = wealth 1832.79 prob. 1.20%</text>
+</g>
+<!-- Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]&#45;&gt;State holdings (115.75, 767.04, 927.00) + cash (23.00) = wealth 1832.79 prob. 1.20% -->
+<g id="edge32" class="edge">
+<title>Manage holdings (165.37, 816.00, 927.00) + cash (23.00) [expected wealth 1989.54]-&gt;State holdings (115.75, 767.04, 927.00) + cash (23.00) = wealth 1832.79 prob. 1.20%</title>
+<path fill="none" stroke="black" d="M9689.49,-73.55C9802.23,-62.31 9954.69,-47.11 10070.03,-35.61"/>
+<polygon fill="black" stroke="black" points="10070.32,-39.09 10079.92,-34.62 10069.63,-32.13 10070.32,-39.09"/>
+</g>
+<!-- Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39] -->
+<g id="node33" class="node">
+<title>Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]</title>
+<ellipse fill="none" stroke="black" cx="11286.57" cy="-90" rx="334.28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="11286.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]</text>
+</g>
+<!-- State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00%&#45;&gt;Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39] -->
+<g id="edge33" class="edge">
+<title>State holdings (94.50, 734.40, 927.00) + cash (23.00) = wealth 1778.90 prob. 15.00%-&gt;Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]</title>
+<path fill="none" stroke="black" d="M11020.09,-144.14C11071.5,-133.89 11137.32,-120.76 11190.68,-110.12"/>
+<polygon fill="black" stroke="black" points="11191.26,-113.58 11200.38,-108.19 11189.89,-106.71 11191.26,-113.58"/>
+</g>
+<!-- State holdings (108.67, 822.52, 973.35) + cash (23.00) = wealth 1927.54 prob. 6.00% -->
+<g id="node34" class="node">
+<title>State holdings (108.67, 822.52, 973.35) + cash (23.00) = wealth 1927.54 prob. 6.00%</title>
+<ellipse fill="none" stroke="black" cx="10938.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="10938.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (108.67, 822.52, 973.35) + cash (23.00) = wealth 1927.54 prob. 6.00%</text>
+</g>
+<!-- Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]&#45;&gt;State holdings (108.67, 822.52, 973.35) + cash (23.00) = wealth 1927.54 prob. 6.00% -->
+<g id="edge34" class="edge">
+<title>Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]-&gt;State holdings (108.67, 822.52, 973.35) + cash (23.00) = wealth 1927.54 prob. 6.00%</title>
+<path fill="none" stroke="black" d="M11202.77,-72.14C11151.79,-61.89 11086.54,-48.76 11033.63,-38.12"/>
+<polygon fill="black" stroke="black" points="11034.52,-34.73 11024.02,-36.19 11033.14,-41.59 11034.52,-34.73"/>
+</g>
+<!-- State holdings (99.22, 741.74, 936.27) + cash (23.00) = wealth 1800.23 prob. 6.00% -->
+<g id="node35" class="node">
+<title>State holdings (99.22, 741.74, 936.27) + cash (23.00) = wealth 1800.23 prob. 6.00%</title>
+<ellipse fill="none" stroke="black" cx="11635.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="11635.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (99.22, 741.74, 936.27) + cash (23.00) = wealth 1800.23 prob. 6.00%</text>
+</g>
+<!-- Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]&#45;&gt;State holdings (99.22, 741.74, 936.27) + cash (23.00) = wealth 1800.23 prob. 6.00% -->
+<g id="edge35" class="edge">
+<title>Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]-&gt;State holdings (99.22, 741.74, 936.27) + cash (23.00) = wealth 1800.23 prob. 6.00%</title>
+<path fill="none" stroke="black" d="M11370.6,-72.14C11421.73,-61.89 11487.17,-48.76 11540.23,-38.12"/>
+<polygon fill="black" stroke="black" points="11540.75,-41.59 11549.87,-36.19 11539.37,-34.72 11540.75,-41.59"/>
+</g>
+<!-- State holdings (66.15, 690.33, 927.00) + cash (23.00) = wealth 1706.48 prob. 3.00% -->
+<g id="node36" class="node">
+<title>State holdings (66.15, 690.33, 927.00) + cash (23.00) = wealth 1706.48 prob. 3.00%</title>
+<ellipse fill="none" stroke="black" cx="12327.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="12327.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (66.15, 690.33, 927.00) + cash (23.00) = wealth 1706.48 prob. 3.00%</text>
+</g>
+<!-- Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]&#45;&gt;State holdings (66.15, 690.33, 927.00) + cash (23.00) = wealth 1706.48 prob. 3.00% -->
+<g id="edge36" class="edge">
+<title>Manage holdings (94.50, 734.40, 927.00) + cash (23.00) [expected wealth 1832.39]-&gt;State holdings (66.15, 690.33, 927.00) + cash (23.00) = wealth 1706.48 prob. 3.00%</title>
+<path fill="none" stroke="black" d="M11490.06,-75.32C11669.33,-63.26 11929.61,-45.76 12112.31,-33.47"/>
+<polygon fill="black" stroke="black" points="12112.43,-36.97 12122.17,-32.81 12111.96,-29.99 12112.43,-36.97"/>
+</g>
+<!-- Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62] -->
+<g id="node38" class="node">
+<title>Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]</title>
+<ellipse fill="none" stroke="black" cx="14428.57" cy="-234" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="14428.57" y="-229.8" font-family="Times,serif" font-size="14.00">Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]</text>
+</g>
+<!-- State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00%&#45;&gt;Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62] -->
+<g id="edge37" class="edge">
+<title>State holdings (120.00, 760.00, 900.00) + cash (23.00) = wealth 1803.00 prob. 10.00%-&gt;Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]</title>
+<path fill="none" stroke="black" d="M12622.56,-295.46C13019.59,-282.17 13735.4,-258.2 14136.29,-244.78"/>
+<polygon fill="black" stroke="black" points="14136.37,-248.28 14146.25,-244.45 14136.14,-241.29 14136.37,-248.28"/>
+</g>
+<!-- State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00% -->
+<g id="node39" class="node">
+<title>State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00%</title>
+<ellipse fill="none" stroke="black" cx="13989.57" cy="-162" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="13989.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00%</text>
+</g>
+<!-- Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]&#45;&gt;State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00% -->
+<g id="edge38" class="edge">
+<title>Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]-&gt;State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00%</title>
+<path fill="none" stroke="black" d="M14324.53,-216.41C14258.48,-205.88 14172.93,-192.24 14104.82,-181.38"/>
+<polygon fill="black" stroke="black" points="14105.54,-177.95 14095.11,-179.83 14104.44,-184.86 14105.54,-177.95"/>
+</g>
+<!-- State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00% -->
+<g id="node44" class="node">
+<title>State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00%</title>
+<ellipse fill="none" stroke="black" cx="15130.57" cy="-162" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="15130.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00%</text>
+</g>
+<!-- Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]&#45;&gt;State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00% -->
+<g id="edge39" class="edge">
+<title>Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]-&gt;State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00%</title>
+<path fill="none" stroke="black" d="M14583.49,-217.55C14696.23,-206.31 14848.69,-191.11 14964.03,-179.61"/>
+<polygon fill="black" stroke="black" points="14964.32,-183.09 14973.92,-178.62 14963.63,-176.13 14964.32,-183.09"/>
+</g>
+<!-- State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00% -->
+<g id="node49" class="node">
+<title>State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00%</title>
+<ellipse fill="none" stroke="black" cx="16695.57" cy="-162" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="16695.57" y="-157.8" font-family="Times,serif" font-size="14.00">State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00%</text>
+</g>
+<!-- Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]&#45;&gt;State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00% -->
+<g id="edge40" class="edge">
+<title>Manage holdings (120.00, 760.00, 900.00) + cash (23.00) [expected wealth 1847.62]-&gt;State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00%</title>
+<path fill="none" stroke="black" d="M14715.68,-224.13C15147.73,-210.79 15960.93,-185.68 16398.66,-172.17"/>
+<polygon fill="black" stroke="black" points="16398.49,-175.67 16408.38,-171.87 16398.27,-168.68 16398.49,-175.67"/>
+</g>
+<!-- Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13] -->
+<g id="node40" class="node">
+<title>Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]</title>
+<ellipse fill="none" stroke="black" cx="13814.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="13814.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]</text>
+</g>
+<!-- State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00%&#45;&gt;Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13] -->
+<g id="edge41" class="edge">
+<title>State holdings (168.00, 874.00, 909.00) + cash (23.00) = wealth 1974.00 prob. 3.00%-&gt;Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]</title>
+<path fill="none" stroke="black" d="M13946.31,-143.7C13922.75,-134.27 13893.39,-122.53 13868.36,-112.52"/>
+<polygon fill="black" stroke="black" points="13869.92,-109.37 13859.34,-108.91 13867.32,-115.87 13869.92,-109.37"/>
+</g>
+<!-- State holdings (193.20, 978.88, 954.45) + cash (23.00) = wealth 2149.53 prob. 1.20% -->
+<g id="node41" class="node">
+<title>State holdings (193.20, 978.88, 954.45) + cash (23.00) = wealth 2149.53 prob. 1.20%</title>
+<ellipse fill="none" stroke="black" cx="13024.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="13024.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (193.20, 978.88, 954.45) + cash (23.00) = wealth 2149.53 prob. 1.20%</text>
+</g>
+<!-- Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]&#45;&gt;State holdings (193.20, 978.88, 954.45) + cash (23.00) = wealth 2149.53 prob. 1.20% -->
+<g id="edge42" class="edge">
+<title>Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]-&gt;State holdings (193.20, 978.88, 954.45) + cash (23.00) = wealth 2149.53 prob. 1.20%</title>
+<path fill="none" stroke="black" d="M13645.09,-73.98C13515.79,-62.53 13338.01,-46.77 13205.88,-35.07"/>
+<polygon fill="black" stroke="black" points="13206.22,-31.58 13195.95,-34.19 13205.6,-38.55 13206.22,-31.58"/>
+</g>
+<!-- State holdings (176.40, 882.74, 918.09) + cash (23.00) = wealth 2000.23 prob. 1.20% -->
+<g id="node42" class="node">
+<title>State holdings (176.40, 882.74, 918.09) + cash (23.00) = wealth 2000.23 prob. 1.20%</title>
+<ellipse fill="none" stroke="black" cx="13726.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="13726.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (176.40, 882.74, 918.09) + cash (23.00) = wealth 2000.23 prob. 1.20%</text>
+</g>
+<!-- Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]&#45;&gt;State holdings (176.40, 882.74, 918.09) + cash (23.00) = wealth 2000.23 prob. 1.20% -->
+<g id="edge43" class="edge">
+<title>Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]-&gt;State holdings (176.40, 882.74, 918.09) + cash (23.00) = wealth 2000.23 prob. 1.20%</title>
+<path fill="none" stroke="black" d="M13792.81,-71.7C13782.13,-63.2 13769.07,-52.81 13757.38,-43.51"/>
+<polygon fill="black" stroke="black" points="13759.56,-40.78 13749.56,-37.29 13755.21,-46.25 13759.56,-40.78"/>
+</g>
+<!-- State holdings (117.60, 821.56, 909.00) + cash (23.00) = wealth 1871.16 prob. 0.60% -->
+<g id="node43" class="node">
+<title>State holdings (117.60, 821.56, 909.00) + cash (23.00) = wealth 1871.16 prob. 0.60%</title>
+<ellipse fill="none" stroke="black" cx="14428.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="14428.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (117.60, 821.56, 909.00) + cash (23.00) = wealth 1871.16 prob. 0.60%</text>
+</g>
+<!-- Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]&#45;&gt;State holdings (117.60, 821.56, 909.00) + cash (23.00) = wealth 1871.16 prob. 0.60% -->
+<g id="edge44" class="edge">
+<title>Manage holdings (168.00, 874.00, 909.00) + cash (23.00) [expected wealth 2034.13]-&gt;State holdings (117.60, 821.56, 909.00) + cash (23.00) = wealth 1871.16 prob. 0.60%</title>
+<path fill="none" stroke="black" d="M13953.51,-73.16C14050.16,-62.14 14178.94,-47.46 14278.03,-36.16"/>
+<polygon fill="black" stroke="black" points="14278.31,-39.65 14287.85,-35.04 14277.52,-32.7 14278.31,-39.65"/>
+</g>
+<!-- Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51] -->
+<g id="node45" class="node">
+<title>Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]</title>
+<ellipse fill="none" stroke="black" cx="15481.57" cy="-90" rx="339.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="15481.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]</text>
+</g>
+<!-- State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00%&#45;&gt;Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51] -->
+<g id="edge45" class="edge">
+<title>State holdings (126.00, 760.00, 900.00) + cash (23.00) = wealth 1809.00 prob. 2.00%-&gt;Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]</title>
+<path fill="none" stroke="black" d="M15215.09,-144.14C15266.5,-133.89 15332.32,-120.76 15385.68,-110.12"/>
+<polygon fill="black" stroke="black" points="15386.26,-113.58 15395.38,-108.19 15384.89,-106.71 15386.26,-113.58"/>
+</g>
+<!-- State holdings (144.89, 851.20, 945.00) + cash (23.00) = wealth 1964.09 prob. 0.80% -->
+<g id="node46" class="node">
+<title>State holdings (144.89, 851.20, 945.00) + cash (23.00) = wealth 1964.09 prob. 0.80%</title>
+<ellipse fill="none" stroke="black" cx="15130.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="15130.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (144.89, 851.20, 945.00) + cash (23.00) = wealth 1964.09 prob. 0.80%</text>
+</g>
+<!-- Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]&#45;&gt;State holdings (144.89, 851.20, 945.00) + cash (23.00) = wealth 1964.09 prob. 0.80% -->
+<g id="edge46" class="edge">
+<title>Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]-&gt;State holdings (144.89, 851.20, 945.00) + cash (23.00) = wealth 1964.09 prob. 0.80%</title>
+<path fill="none" stroke="black" d="M15397.05,-72.14C15345.63,-61.89 15279.81,-48.76 15226.45,-38.12"/>
+<polygon fill="black" stroke="black" points="15227.24,-34.71 15216.75,-36.19 15225.87,-41.58 15227.24,-34.71"/>
+</g>
+<!-- State holdings (132.30, 767.60, 909.00) + cash (23.00) = wealth 1831.90 prob. 0.80% -->
+<g id="node47" class="node">
+<title>State holdings (132.30, 767.60, 909.00) + cash (23.00) = wealth 1831.90 prob. 0.80%</title>
+<ellipse fill="none" stroke="black" cx="15832.57" cy="-18" rx="341.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="15832.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (132.30, 767.60, 909.00) + cash (23.00) = wealth 1831.90 prob. 0.80%</text>
+</g>
+<!-- Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]&#45;&gt;State holdings (132.30, 767.60, 909.00) + cash (23.00) = wealth 1831.90 prob. 0.80% -->
+<g id="edge47" class="edge">
+<title>Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]-&gt;State holdings (132.30, 767.60, 909.00) + cash (23.00) = wealth 1831.90 prob. 0.80%</title>
+<path fill="none" stroke="black" d="M15566.09,-72.14C15617.5,-61.89 15683.32,-48.76 15736.68,-38.12"/>
+<polygon fill="black" stroke="black" points="15737.26,-41.58 15746.38,-36.19 15735.89,-34.71 15737.26,-41.58"/>
+</g>
+<!-- State holdings (88.20, 714.40, 900.00) + cash (23.00) = wealth 1725.60 prob. 0.40% -->
+<g id="node48" class="node">
+<title>State holdings (88.20, 714.40, 900.00) + cash (23.00) = wealth 1725.60 prob. 0.40%</title>
+<ellipse fill="none" stroke="black" cx="16529.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="16529.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (88.20, 714.40, 900.00) + cash (23.00) = wealth 1725.60 prob. 0.40%</text>
+</g>
+<!-- Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]&#45;&gt;State holdings (88.20, 714.40, 900.00) + cash (23.00) = wealth 1725.60 prob. 0.40% -->
+<g id="edge48" class="edge">
+<title>Manage holdings (126.00, 760.00, 900.00) + cash (23.00) [expected wealth 1863.51]-&gt;State holdings (88.20, 714.40, 900.00) + cash (23.00) = wealth 1725.60 prob. 0.40%</title>
+<path fill="none" stroke="black" d="M15687.05,-75.27C15867.59,-63.22 16129.4,-45.73 16313.12,-33.46"/>
+<polygon fill="black" stroke="black" points="16313.3,-36.95 16323.05,-32.79 16312.84,-29.97 16313.3,-36.95"/>
+</g>
+<!-- Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39] -->
+<g id="node50" class="node">
+<title>Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]</title>
+<ellipse fill="none" stroke="black" cx="17567.57" cy="-90" rx="334.28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="17567.57" y="-85.8" font-family="Times,serif" font-size="14.00">Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]</text>
+</g>
+<!-- State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00%&#45;&gt;Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39] -->
+<g id="edge49" class="edge">
+<title>State holdings (72.00, 684.00, 900.00) + cash (23.00) = wealth 1679.00 prob. 5.00%-&gt;Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]</title>
+<path fill="none" stroke="black" d="M16877.3,-146.41C17023.02,-134.71 17226.99,-118.34 17375.4,-106.43"/>
+<polygon fill="black" stroke="black" points="17375.24,-109.95 17384.93,-105.66 17374.68,-102.97 17375.24,-109.95"/>
+</g>
+<!-- State holdings (82.80, 766.08, 945.00) + cash (23.00) = wealth 1816.88 prob. 2.00% -->
+<g id="node51" class="node">
+<title>State holdings (82.80, 766.08, 945.00) + cash (23.00) = wealth 1816.88 prob. 2.00%</title>
+<ellipse fill="none" stroke="black" cx="17221.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="17221.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (82.80, 766.08, 945.00) + cash (23.00) = wealth 1816.88 prob. 2.00%</text>
+</g>
+<!-- Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]&#45;&gt;State holdings (82.80, 766.08, 945.00) + cash (23.00) = wealth 1816.88 prob. 2.00% -->
+<g id="edge50" class="edge">
+<title>Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]-&gt;State holdings (82.80, 766.08, 945.00) + cash (23.00) = wealth 1816.88 prob. 2.00%</title>
+<path fill="none" stroke="black" d="M17484.25,-72.14C17433.57,-61.89 17368.69,-48.76 17316.09,-38.12"/>
+<polygon fill="black" stroke="black" points="17317.04,-34.74 17306.54,-36.19 17315.65,-41.61 17317.04,-34.74"/>
+</g>
+<!-- State holdings (75.60, 690.84, 909.00) + cash (23.00) = wealth 1698.44 prob. 2.00% -->
+<g id="node52" class="node">
+<title>State holdings (75.60, 690.84, 909.00) + cash (23.00) = wealth 1698.44 prob. 2.00%</title>
+<ellipse fill="none" stroke="black" cx="17913.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="17913.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (75.60, 690.84, 909.00) + cash (23.00) = wealth 1698.44 prob. 2.00%</text>
+</g>
+<!-- Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]&#45;&gt;State holdings (75.60, 690.84, 909.00) + cash (23.00) = wealth 1698.44 prob. 2.00% -->
+<g id="edge51" class="edge">
+<title>Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]-&gt;State holdings (75.60, 690.84, 909.00) + cash (23.00) = wealth 1698.44 prob. 2.00%</title>
+<path fill="none" stroke="black" d="M17650.88,-72.14C17701.57,-61.89 17766.45,-48.76 17819.05,-38.12"/>
+<polygon fill="black" stroke="black" points="17819.48,-41.61 17828.59,-36.19 17818.1,-34.74 17819.48,-41.61"/>
+</g>
+<!-- State holdings (50.40, 642.95, 900.00) + cash (23.00) = wealth 1616.35 prob. 1.00% -->
+<g id="node53" class="node">
+<title>State holdings (50.40, 642.95, 900.00) + cash (23.00) = wealth 1616.35 prob. 1.00%</title>
+<ellipse fill="none" stroke="black" cx="18605.57" cy="-18" rx="337.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="18605.57" y="-13.8" font-family="Times,serif" font-size="14.00">State holdings (50.40, 642.95, 900.00) + cash (23.00) = wealth 1616.35 prob. 1.00%</text>
+</g>
+<!-- Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]&#45;&gt;State holdings (50.40, 642.95, 900.00) + cash (23.00) = wealth 1616.35 prob. 1.00% -->
+<g id="edge52" class="edge">
+<title>Manage holdings (72.00, 684.00, 900.00) + cash (23.00) [expected wealth 1729.39]-&gt;State holdings (50.40, 642.95, 900.00) + cash (23.00) = wealth 1616.35 prob. 1.00%</title>
+<path fill="none" stroke="black" d="M17770.48,-75.32C17949.08,-63.27 18208.34,-45.79 18390.49,-33.5"/>
+<polygon fill="black" stroke="black" points="18390.58,-37.01 18400.32,-32.84 18390.1,-30.02 18390.58,-37.01"/>
+</g>
+</g>
+</svg>
