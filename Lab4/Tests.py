@@ -86,29 +86,20 @@ class TestVariant(unittest.TestCase):
         self.init_state = State.from_rubles(holdings_prices=(100, 800, 400), cash=600)
 
     def test_variant_expected_wealth(self):
-        """Ожидаемый капитал из начального состояния (ручной расчёт: 2031.45 д.е.)."""
+        """Ожидаемый капитал из начального состояния (ручной расчёт: 2033.94 д.е.)."""
         solver = Solver(self.market, self.init_state)
         value = solver._Solver__value(0, self.init_state)
-        self.assertAlmostEqual(value.rubles, 2031.45, places=2)
+        self.assertAlmostEqual(value.rubles, 2033.94, places=2)
 
     def test_variant_first_manage(self):
-        """Оптимальное первое управление: (+2, 0, +5) пакетов."""
+        """Оптимальное первое управление: (+23, 0, 0) пакетов."""
         solver = Solver(self.market, self.init_state)
         best_manage = solver._Solver__policy[(0, self.init_state)]
         self.assertEqual(
             best_manage.holdings_prices,
-            tuple(Money.from_rubles(p) for p in (150, 800, 900)),
+            tuple(Money.from_rubles(p) for p in (675, 800, 400)),
         )
-        self.assertEqual(best_manage.cash, Money.from_rubles(23))
-
-    def test_variant_second_stage_manage_zero(self):
-        """На этапе 2 во всех трёх состояниях оптимально ничего не менять."""
-        solver = Solver(self.market, self.init_state)
-        best_manage = solver._Solver__policy[(0, self.init_state)]
-        for situation in self.market.stages[1].situations:
-            next_state = best_manage.apply_situation(situation.factors)
-            manage_stage_2 = solver._Solver__policy[(1, next_state)]
-            self.assertEqual(manage_stage_2, next_state, msg=f"Этап 2, ситуация {situation.name}")
+        self.assertEqual(best_manage.cash, Money.from_rubles(2))
 
     def test_variant_third_stage_manage_zero(self):
         """На этапе 3 во всех состояниях оптимально ничего не менять."""

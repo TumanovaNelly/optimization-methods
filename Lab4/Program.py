@@ -31,10 +31,16 @@ class Money:
         return Money(kopecks=self.kopecks - other.kopecks)
 
     def __mul__(self, factor: float) -> 'Money':
-        return Money(kopecks=int(self.kopecks * factor))
+        return Money(kopecks=round(self.kopecks * factor))
 
     def __rmul__(self, factor: float) -> 'Money':
         return self.__mul__(factor)
+
+    def __floordiv__(self, other: 'Money') -> int:
+        return self.kopecks // other.kopecks
+
+    def __mod__(self, other: 'Money') -> 'Money':
+        return Money(kopecks=self.kopecks % other.kopecks)
 
     def __neg__(self) -> 'Money':
         return Money(kopecks=-self.kopecks)
@@ -144,16 +150,46 @@ class Solver:
     def __init__(self, market: Market, initial_state: State):
         self.market = market
         self.initial_state = initial_state
-        accum_average_factors = [[0.0 for _ in range(self.market.n_holdings)] for _ in range(self.market.n_stages)]
+
+        accum_average_factors = [
+            [0.0 for _ in range(self.market.n_holdings)]
+            for _ in range(self.market.n_stages)
+        ]
         for stage_idx in range(self.market.n_stages - 1, -1, -1):
             for holding_idx in range(self.market.n_holdings):
-                accum_average_factors[stage_idx][holding_idx] += sum(situation.factors[holding_idx] * situation.probability for situation in self.market.stages[stage_idx].situations)
+                accum_average_factors[stage_idx][holding_idx] += sum(
+                    situation.factors[holding_idx] * situation.probability
+                    for situation in self.market.stages[stage_idx].situations
+                )
                 if stage_idx + 1 < self.market.n_stages:
                     accum_average_factors[stage_idx][holding_idx] *= accum_average_factors[stage_idx + 1][holding_idx]
-        commissions_losses = [int(commission * price.kopecks) for commission, price in zip(self.market.commissions, self.market.package_prices)]
-        package_losses = [[int((accum_factor - 1.0) * price.kopecks) for accum_factor, price in zip(accum_average_factors[stage_idx], self.market.package_prices)] for stage_idx in range(self.market.n_stages)]
-        self.__packages_buy_is_profitable = [[p_loss - c_loss > 0 for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)] for stage_idx in range(self.market.n_stages)]
-        self.__packages_sell_is_profitable = [[p_loss + c_loss < 0 for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)] for stage_idx in range(self.market.n_stages)]
+
+        commissions_losses = [
+            commission * price
+            for commission, price in zip(self.market.commissions, self.market.package_prices)
+        ]
+        package_losses = [
+            [
+                (accum_factor - 1.0) * price
+                for accum_factor, price in zip(accum_average_factors[stage_idx], self.market.package_prices)
+            ]
+            for stage_idx in range(self.market.n_stages)
+        ]
+        self.__packages_buy_is_profitable = [
+            [
+                p_loss - c_loss >= Money.zero()
+                for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)
+            ]
+            for stage_idx in range(self.market.n_stages)
+        ]
+        self.__packages_sell_is_profitable = [
+            [
+                p_loss + c_loss <= Money.zero()
+                for p_loss, c_loss in zip(package_losses[stage_idx], commissions_losses)
+            ]
+            for stage_idx in range(self.market.n_stages)
+        ]
+
         self.__policy: Dict[Tuple[int, State], Optional[State]] = {}
         self.__value = cache(self.__value_uncached)
         self.__value(0, initial_state)
@@ -163,25 +199,56 @@ class Solver:
         if stage == self.market.n_stages:
             return state.wealth
 
+        adjusted_state = self.__adjust_state_to_min_limits(state)
+        if adjusted_state is None:
+            return Money.zero()
+
         best_value: Optional[Money] = None
         best_manage: Optional[State] = None
 
-        for manage_state in self.__manage_states(stage, state):
+        for manage_state in self.__manage_states(stage, adjusted_state):
             total_value = Money.zero()
-            has_valid_situation = False
+            all_valid_situation = True
+
             for situation in self.market.stages[stage].situations:
                 next_state = manage_state.apply_situation(situation.factors)
-                if any(next_state.holdings_prices[holding_idx] < self.market.min_limits[holding_idx] for holding_idx in range(self.market.n_holdings)):
-                    continue
-                has_valid_situation = True
-                total_value = total_value + self.__value(stage + 1, next_state) * situation.probability
+                adjusted_next_state = self.__adjust_state_to_min_limits(next_state)
+                if adjusted_next_state is None:
+                    all_valid_situation = False
+                    break
+                total_value = total_value + self.__value(stage + 1, adjusted_next_state) * situation.probability
 
-            if has_valid_situation and (best_value is None or total_value > best_value):
+            if all_valid_situation and (best_value is None or total_value > best_value):
                 best_value = total_value
                 best_manage = manage_state
 
         self.__policy[(stage, state)] = best_manage
         return best_value if best_value is not None else Money.zero()
+
+    def __adjust_state_to_min_limits(self, state: State) -> Optional[State]:
+        buy_cost = Money.zero()
+        new_holdings = []
+
+        for holding, min_limit, price, commission in zip(
+            state.holdings_prices,
+            self.market.min_limits,
+            self.market.package_prices,
+            self.market.commissions,
+        ):
+            if holding >= min_limit:
+                new_holdings.append(holding)
+                continue
+            packages_to_buy = (min_limit - holding) // price + 1
+            cost = packages_to_buy * price * (1 + commission)
+            buy_cost = buy_cost + cost
+            new_holdings.append(holding + packages_to_buy * price)
+
+        if state.cash < buy_cost:
+            return None
+        return State(
+            holdings_prices=tuple(new_holdings),
+            cash=state.cash - buy_cost,
+        )
 
     def __manage_states(self, stage: int, state: State):
         sell_is_profitable = self.__packages_sell_is_profitable[stage]
@@ -193,20 +260,21 @@ class Solver:
         cash = state.cash
 
         min_values = [
-            (min_limit.kopecks + (holding.kopecks - min_limit.kopecks) % package_price.kopecks) if sell_is_prof else holding.kopecks
-            for holding, package_price, min_limit, sell_is_prof in zip(holdings, package_prices, min_limits, sell_is_profitable)
+            (min_limit + (holding - min_limit) % package_price) if sell_is_prof else holding
+            for holding, package_price, min_limit, sell_is_prof in zip(
+                holdings, package_prices, min_limits, sell_is_profitable
+            )
         ]
         sale_benefit = [
-            (holding.kopecks - min_limit.kopecks) // package_price.kopecks
-            * int(package_price.kopecks * (1 - commission))
+            (holding - min_limit) // package_price * (package_price * (1 - commission))
             for holding, package_price, commission, min_limit in zip(
                 holdings, package_prices, commissions, min_limits
             )
         ]
-        all_benefit = sum(sale_benefit) + cash.kopecks
+        all_benefit = sum(sale_benefit, Money.zero()) + cash
         purchase_money = [all_benefit - benefit for benefit in sale_benefit]
         max_values = [
-            (holding.kopecks + money // int(package_price.kopecks * (1 + commission)) * package_price.kopecks) if buy_is_prof else holding.kopecks
+            (holding + money // (package_price * (1 + commission)) * package_price) if buy_is_prof else holding
             for holding, package_price, commission, money, buy_is_prof in zip(
                 holdings, package_prices, commissions, purchase_money, buy_is_profitable
             )
@@ -214,42 +282,44 @@ class Solver:
 
         holding_options = []
         for holding_idx in range(len(holdings)):
-            package_price = package_prices[holding_idx].kopecks
+            package_price = package_prices[holding_idx]
             commission = commissions[holding_idx]
-            buy_cost = int(package_price * (1 + commission))
-            sell_gain = int(package_price * (1 - commission))
+            buy_cost = package_price * (1 + commission)
+            sell_gain = package_price * (1 - commission)
             options = []
-            for new_holding in range(min_values[holding_idx], max_values[holding_idx] + 1, package_price):
-                package_difference = (new_holding - holdings[holding_idx].kopecks) // package_price
+            for new_holding in range(
+                min_values[holding_idx].kopecks,
+                max_values[holding_idx].kopecks + 1,
+                package_price.kopecks,
+            ):
+                package_difference = (new_holding - holdings[holding_idx].kopecks) // package_price.kopecks
                 cash_delta = (
                     -package_difference * buy_cost
                     if package_difference >= 0
                     else -package_difference * sell_gain
                 )
-                options.append((new_holding, cash_delta))
-            options.sort(key=lambda option: -option[1])
+                options.append((Money(kopecks=new_holding), cash_delta))
+            options.sort(key=lambda option: -option[1].kopecks)
             holding_options.append(options)
 
-        chosen_holdings = [0] * len(holdings)
+        chosen_holdings = [Money.zero()] * len(holdings)
 
-        def dfs(holding_idx, current_cash_kopecks):
+        def dfs(holding_idx, current_cash):
             if holding_idx == len(holdings):
                 yield State(
-                    holdings_prices=tuple(Money(kopecks=value) for value in chosen_holdings),
-                    cash=Money(kopecks=current_cash_kopecks),
+                    holdings_prices=tuple(chosen_holdings),
+                    cash=current_cash,
                 )
                 return
 
             for new_holding, cash_delta in holding_options[holding_idx]:
-                next_cash = current_cash_kopecks + cash_delta
-                if next_cash < 0:
+                next_cash = current_cash + cash_delta
+                if next_cash < Money.zero():
                     continue
                 chosen_holdings[holding_idx] = new_holding
                 yield from dfs(holding_idx + 1, next_cash)
 
-        yield from dfs(0, cash.kopecks)
-
-
+        yield from dfs(0, cash)
 
     def __build_decision_tree(self, stage: int, state: State, parent_node: Optional['Node'],
                               current_probability: float):
@@ -271,9 +341,15 @@ class Solver:
         )
         for situation in self.market.stages[stage].situations:
             next_state = manage_state.apply_situation(situation.factors)
-            if any(next_state.holdings_prices[holding_idx] < self.market.min_limits[holding_idx] for holding_idx in range(self.market.n_holdings)):
+            adjusted_next_state = self.__adjust_state_to_min_limits(next_state)
+            if adjusted_next_state is None:
                 continue
-            self.__build_decision_tree(stage + 1, next_state, manage_node, current_probability * situation.probability)
+            self.__build_decision_tree(
+                stage + 1,
+                adjusted_next_state,
+                manage_node,
+                current_probability * situation.probability,
+            )
         return node
 
     def __get_decision_tree_root(self):
@@ -323,4 +399,3 @@ if __name__ == "__main__":
     solver.print_decision_tree()
     print('=' * 100)
 
-    # solver.save_decision_tree(filename="img/decision_tree.dot")
