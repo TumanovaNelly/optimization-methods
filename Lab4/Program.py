@@ -1,3 +1,5 @@
+import time
+import tracemalloc
 from dataclasses import dataclass
 from functools import cache
 from typing import Dict, Tuple, Optional
@@ -393,7 +395,18 @@ if __name__ == "__main__":
         cash=600,
     )
 
+    # --- время ---
+    t0 = time.perf_counter()
     solver = Solver(market, init_state)
+    elapsed = time.perf_counter() - t0
+    print(f"time = {elapsed:.3f} s")
+
+    # --- память ---
+    tracemalloc.start()
+    solver_mem = Solver(market, init_state)
+    current, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    print(f"peak = {peak / 1024 / 1024:.2f} MB")
 
     print(" DECISION TREE ".center(100, '='))
     solver.print_decision_tree()
